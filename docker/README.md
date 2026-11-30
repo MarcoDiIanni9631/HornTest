@@ -19,7 +19,14 @@ smt2map needs the VeriMAP transformer files, which are taken from yul-chc,
 plus `src/smt2map.pl` (VeriMAP, included with the permission of its authors)
 and `src/smtlib2_parser.pl` (HHU Duesseldorf, EPL 1.0), in `verimap_smt2map/`.
 
-## Build
+## Get the image
+
+Ready-made image, built by GitHub Actions from this folder:
+
+    docker pull ghcr.io/marcodiianni9631/smarthorntest:latest
+    docker tag ghcr.io/marcodiianni9631/smarthorntest:latest smarthorntest
+
+Or build it yourself (about 10 minutes):
 
     docker build -t smarthorntest .
 
