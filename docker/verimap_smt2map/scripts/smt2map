@@ -1,0 +1,39 @@
+#!/bin/bash
+# to be run from the VeriMAP dir
+
+function smt2map {
+  bench=$1
+  benchdir=$(dirname $bench)
+
+  smtpl=$(basename $bench .smt2).smt2.pl
+  # tr "[:upper:]" "[:lower:]" < $bench > $bench.lowercase
+  #echo "RUNNING on $bench"
+  swipl -l src/smt2map.pl -g 'smt2map.'  -- $bench  > $benchdir/$smtpl
+
+  # rm $bench.lowercase
+#  echo   ./scripts/transform $benchdir/$smtpl ff lib/plsmt/configs/plsmt.iteration  --interactive --verbose=7
+#  ./scripts/transform $benchdir/$smtpl ff lib/plsmt/configs/plsmt.iteration  --interactive --verbose=7 2>&1 > $benchdir/$smtpl.log
+
+#  transfpl=$(basename $bench .smt2).smt2.t.pl
+
+#  ./scripts/transform --map2smt $benchdir/$transfpl ff
+
+}
+
+
+
+bench=$1
+
+
+if [ -f "$bench" ]; then
+  smt2map "$bench"
+else
+  if [ -d "$bench" ]; then
+    # Considera sia .smt che .smt2, case-insensitive
+    for benchfile in $(find "$bench" -maxdepth 1 -type f \( -iname "*.smt2" -o -iname "*.smt" \) | sort); do
+      smt2map "$benchfile"
+    done
+  else
+    echo "No such file or directory."
+  fi
+fi
