@@ -51,5 +51,5 @@ for col in zip(*rows):
 print(".".join(out))')
 z="$d/$n.chc.pl.$tags.zmiout"
 cat $zs > "$z"
-timeout 120 python3 "$R/script/solcmc_zmiout2json.py" "$d" > "$d/json.log" 2>&1
+timeout 600 python3 "$R/script/solcmc_zmiout2json.py" "$d" > "$d/json.log" 2>&1
 echo "Pipeline complete: $(basename "$z" | sed 's/.*chc.pl.//' | cut -d. -f1-2), $(grep -c 'TEST #' "$z") test, json in $d/$n.test_cases.json"

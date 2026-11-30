@@ -15,6 +15,65 @@ def _load_module(name, path):
     return mod
 
 
+def _type_range(sol_type):
+    """(min, max) of an integer Solidity type, or None."""
+    import re
+    m = re.fullmatch(r'(u?)int(\d*)', sol_type or '')
+    if m:
+        bits = int(m.group(2) or 256)
+        if m.group(1):
+            return 0, 2**bits - 1
+        return -2**(bits - 1), 2**(bits - 1) - 1
+    if sol_type in ('address', 'address payable'):
+        return 0, 2**160 - 1
+    return None
+
+
+def fix_out_of_range(concrete, z3_start, arg_types):
+    """The interpreter works on unbounded integers, so a parameter can get a
+    value outside its type (e.g. -1 for a uint256) and the call cannot be
+    written. A parameter that the path does not constrain gets no value at
+    all. In both cases solve the projected constraints again with the range
+    of each parameter and take the new values; otherwise keep them."""
+    import re
+    vals = {}
+    for c in concrete:
+        name, _, v = c.partition(' == ')
+        try:
+            vals[name] = int(v)
+        except ValueError:
+            pass
+    ranges = {a: _type_range(t) for a, t in arg_types.items() if _type_range(t)}
+    bad = [a for a, r in ranges.items() if a in vals and not r[0] <= vals[a] <= r[1]]
+    missing = [a for a in ranges if a not in vals]
+    if not bad and not missing:
+        return concrete
+    try:
+        import z3
+        names = set(re.findall(r'[A-Za-z_]\w*', ' '.join(z3_start))) | set(vals) | set(ranges)
+        env = {n: z3.Int(n) for n in names if not hasattr(z3, n)}
+        env.update(Not=z3.Not, And=z3.And, Or=z3.Or, If=z3.If, Implies=z3.Implies)
+        cons = [eval(' '.join(c.split()), {'__builtins__': {}}, env) for c in z3_start]
+        cons += [z3.And(env[a] >= lo, env[a] <= hi) for a, (lo, hi) in ranges.items() if a in env]
+        # keep the values that were already fine, if possible
+        keep = [env[n] == v for n, v in vals.items() if n not in bad and n in env]
+        s = z3.Solver()
+        s.add(*cons)
+        if s.check(*keep) != z3.sat and s.check() != z3.sat:
+            return concrete
+        model = s.model()
+    except Exception:
+        return concrete
+    out = []
+    for c in concrete:
+        name = c.partition(' == ')[0]
+        if name in bad and model.eval(env[name], model_completion=True) is not None:
+            c = f"{name} == {model.eval(env[name], model_completion=True)}"
+        out.append(c)
+    out += [f"{a} == {model.eval(env[a], model_completion=True)}" for a in missing]
+    return out
+
+
 def main():
     if len(sys.argv) != 4:
         print("Usage: zmiout2json.py <contract.sol> <defs.txt> <analysis.zmiout>")
@@ -76,6 +135,8 @@ def main():
                          if rv_start else []
         except Exception as e:
             clpq_start = [f"(CLP(Q) error: {e})"]
+
+        concrete = fix_out_of_range(concrete, z3_start, arg_types)
 
         test_cases.append({
             "id":                i,

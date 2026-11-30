@@ -84,7 +84,7 @@ download() {
 #    (skipped if the folder is already there)
 # ------------------------------------------------------------------
 clone_if_missing() {
-  local dir="$1" url="$2" branch="$3"
+  local dir="$1" url="$2" branch="${3:-}"
   if [ -d "$dir/.git" ]; then
     echo "Skipping $(basename "$dir"): already cloned"
   else
