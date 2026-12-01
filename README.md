@@ -40,19 +40,13 @@ From the folder that contains your contract:
 docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work smarthorntest bash /opt/smt/smarthorntest/smarthorntest_completo.sh MyContract.sol -f myFunction
 ```
 
-The results are written to `MyContract_completo/` in the same folder (see below).
+The results are written to `MyContract_completo/` in the same folder (see [What it does](#what-it-does)).
 More examples (ChcViz graphs, the benchmark of the thesis) are in
 [`docker/README.md`](docker/README.md).
 
-## Quick start (local installation)
+## What it does
 
-After the [installation](#installation):
-
-```bash
-bash smarthorntest_completo.sh path/to/MyContract.sol -f myFunction
-```
-
-This runs the whole process on one contract:
+`smarthorntest_completo.sh` runs the whole process on one contract:
 
 1. adds the `vgood` marker, so that positive tests are found too;
 2. the yul2chc route (function `myFunction`);
@@ -97,32 +91,17 @@ The default timeout and maxdepth are read from `smarthorntest.conf`.
 
 ---
 
-## Installation
+## Without Docker
 
-Not needed if you use the [Docker image](#quick-start-with-docker-easiest).
-
-**1. Clone this repo**
 ```bash
 git clone --depth 1 https://github.com/MarcoDiIanni9631/SmartHornTest.git smarthorntest
 cd smarthorntest
-```
-
-**2. Run the install script**
-```bash
 bash script/install.sh
-```
-It clones `grey`, `yul-chc`, `swi-prolog-z3` and `forge-std` next to this
-repo, gets a ready-to-use Z3 build and compiles the SWI-Prolog/Z3 bridge.
-It does not install system packages (no `sudo`). At the end it prints
-`BRIDGE OK`, then checks the tools it does not install and says what is
-missing and which part of the pipeline needs it.
-
-**3. Try it on a contract**
-```bash
 bash smarthorntest_completo.sh path/to/MyContract.sol -f myFunction
 ```
 
-Requirements, problems during the installation and how the paths work:
+Some tools must be installed first (SWI-Prolog, Python with `z3-solver`, solc,
+VeriMAP, Foundry). The full list and the steps are in
 [`docs/INSTALL.md`](docs/INSTALL.md).
 
 ---

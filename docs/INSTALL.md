@@ -1,7 +1,29 @@
 # Installation details
 
 Not needed if you use the [Docker image](../README.md#quick-start-with-docker-easiest).
-The short version is in the [main README](../README.md#installation).
+
+## Steps
+
+**1. Clone this repo**
+```bash
+git clone --depth 1 https://github.com/MarcoDiIanni9631/SmartHornTest.git smarthorntest
+cd smarthorntest
+```
+
+**2. Run the install script**
+```bash
+bash script/install.sh
+```
+It clones `grey`, `yul-chc`, `swi-prolog-z3` and `forge-std` next to this
+repo, gets a ready-to-use Z3 build and compiles the SWI-Prolog/Z3 bridge.
+It does not install system packages (no `sudo`). At the end it prints
+`BRIDGE OK`, then checks the tools it does not install and says what is
+missing and which part of the pipeline needs it.
+
+**3. Try it on a contract**
+```bash
+bash smarthorntest_completo.sh path/to/MyContract.sol -f myFunction
+```
 
 ## Requirements
 
