@@ -42,7 +42,7 @@ RUN curl -sL -o /usr/local/bin/solc \
 # ---------------------------------------------------------------
 WORKDIR /opt/smt
 # SMARTHORNTEST_REF: the commit to use (default: the one tested on 30/11/2026)
-ARG SMARTHORNTEST_REF=f3ab77e3
+ARG SMARTHORNTEST_REF=c0deeae1
 RUN git clone https://github.com/MarcoDiIanni9631/SmartHornTest.git smarthorntest \
     && git -C smarthorntest checkout -q "$SMARTHORNTEST_REF" \
     && bash smarthorntest/script/install.sh
