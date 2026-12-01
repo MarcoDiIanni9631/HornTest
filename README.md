@@ -24,7 +24,29 @@ The interpreter is the same for both routes.
 
 ---
 
-## Quick start
+## Quick start with Docker (easiest)
+
+The Docker image has all the tools already installed (SWI-Prolog, Z3, grey,
+yul-chc, solc 0.8.29, VeriMAP smt2map, Foundry, ChcViz). Nothing else is needed.
+
+```bash
+docker pull ghcr.io/marcodiianni9631/smarthorntest:latest
+docker tag ghcr.io/marcodiianni9631/smarthorntest:latest smarthorntest
+```
+
+From the folder that contains your contract:
+
+```bash
+docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work smarthorntest bash /opt/smt/smarthorntest/smarthorntest_completo.sh MyContract.sol -f myFunction
+```
+
+The results are written to `MyContract_completo/` in the same folder (see below).
+More examples (ChcViz graphs, the benchmark of the thesis) are in
+[`docker/README.md`](docker/README.md).
+
+## Quick start (local installation)
+
+After the [installation](#installation):
 
 ```bash
 bash smarthorntest_completo.sh path/to/MyContract.sol -f myFunction
@@ -109,6 +131,8 @@ Needed before running the script:
 ---
 
 ## Installation
+
+Not needed if you use the [Docker image](#quick-start-with-docker-easiest).
 
 **1. Clone this repo**
 ```bash
