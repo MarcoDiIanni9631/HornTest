@@ -1,4 +1,4 @@
-# SmartHornTest in Docker
+# HornTest in Docker
 
 One image with all the tools of the thesis pipeline:
 
@@ -23,31 +23,31 @@ and `src/smtlib2_parser.pl` (HHU Duesseldorf, EPL 1.0), in `verimap_smt2map/`.
 
 Ready-made image, built by GitHub Actions from this folder:
 
-    docker pull ghcr.io/marcodiianni9631/smarthorntest:latest
-    docker tag ghcr.io/marcodiianni9631/smarthorntest:latest smarthorntest
+    docker pull ghcr.io/marcodiianni9631/horntest:latest
+    docker tag ghcr.io/marcodiianni9631/horntest:latest horntest
 
 Or build it yourself (about 10 minutes):
 
-    docker build -t smarthorntest .
+    docker build -t horntest .
 
 ## Use
 
 Run from the folder that contains your contract (it is mounted as `/work`):
 
-    docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work smarthorntest bash /opt/smt/smarthorntest/smarthorntest_completo.sh MyContract.sol -f myFunction
+    docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work horntest bash /opt/smt/smarthorntest/smarthorntest_completo.sh MyContract.sol -f myFunction
 
 Without `-s yul` both routes run (yul2chc and SolCMC).
 
 CHC graph with the paths of the tests, and the Solidity control-flow graph
 (after the run above):
 
-    docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work smarthorntest bash -c 'cd /opt/smt/smarthorntest && bash script/step7_graph.sh /work/MyContract_completo/yul/MyContract/MyContract.t.pl && bash script/step9_highlight.sh --all-tests /work/MyContract_completo/yul/MyContract/MyContract.t.pl && bash script/step10_sol_cfg.sh /work/MyContract_completo/yul/MyContract/MyContract.sol'
+    docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work horntest bash -c 'cd /opt/smt/smarthorntest && bash script/step7_graph.sh /work/MyContract_completo/yul/MyContract/MyContract.t.pl && bash script/step9_highlight.sh --all-tests /work/MyContract_completo/yul/MyContract/MyContract.t.pl && bash script/step10_sol_cfg.sh /work/MyContract_completo/yul/MyContract/MyContract.sol'
 
 Open `MyContract_completo/yul/MyContract/dot_dias/MyContract_alltests_index.html` in a browser.
 
 Benchmark of the thesis (all of it takes several hours; a filter selects a part):
 
-    docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work smarthorntest bash /opt/smt/smarthorntest/experiments/run_all.sh /work/rerun soltg/sanity
+    docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work horntest bash /opt/smt/smarthorntest/experiments/run_all.sh /work/rerun soltg/sanity
 
 Without the filter it runs all the 206 contracts (several hours). The results
 depend on the timeout of 600 s, so on a slower machine a few contracts may
@@ -60,7 +60,7 @@ Face Spaces, port 7860). Paste a contract, choose the function, and the page
 shows the test cases of both routes, the Foundry results and the ChcViz graphs.
 One analysis at a time, 300 s per route.
 
-    docker build -t smarthorntest-demo demo/
-    docker run --rm -p 7860:7860 smarthorntest-demo
+    docker build -t horntest-demo demo/
+    docker run --rm -p 7860:7860 horntest-demo
 
 then open http://localhost:7860.

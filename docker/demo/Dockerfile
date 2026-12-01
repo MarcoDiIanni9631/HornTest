@@ -1,12 +1,12 @@
-# Online demo of SmartHornTest (for example on Hugging Face Spaces).
-# It starts from the SmartHornTest image and adds a small web page.
+# Online demo of HornTest (for example on Hugging Face Spaces).
+# It starts from the HornTest image and adds a small web page.
 #
 # Local test:
-#   docker build -t smarthorntest-demo demo/
-#   docker run --rm -p 7860:7860 smarthorntest-demo
+#   docker build -t horntest-demo demo/
+#   docker run --rm -p 7860:7860 horntest-demo
 #   then open http://localhost:7860
 
-ARG BASE=smarthorntest
+ARG BASE=horntest
 FROM ${BASE}
 
 RUN pip install --no-cache-dir flask==3.1.0 gunicorn==23.0.0

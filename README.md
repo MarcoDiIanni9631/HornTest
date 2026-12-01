@@ -1,8 +1,8 @@
-# SmartHornTest
+# HornTest
 
 **Test generation for Solidity smart contracts from Constrained Horn Clauses (CHCs), with SWI-Prolog, CLP(Q) and Z3.**
 
-SmartHornTest translates a Solidity contract into CHCs and explores them with a
+HornTest translates a Solidity contract into CHCs and explores them with a
 CLP(Q)+Z3 interpreter. Every path it finds becomes a test case: concrete input
 values plus the constraints on the inputs that lead to that path, written with
 the Solidity names. The test cases are then turned into Foundry tests and run
@@ -30,14 +30,14 @@ The Docker image has all the tools already installed (SWI-Prolog, Z3, grey,
 yul-chc, solc 0.8.29, VeriMAP smt2map, Foundry, ChcViz). Nothing else is needed.
 
 ```bash
-docker pull ghcr.io/marcodiianni9631/smarthorntest:latest
-docker tag ghcr.io/marcodiianni9631/smarthorntest:latest smarthorntest
+docker pull ghcr.io/marcodiianni9631/horntest:latest
+docker tag ghcr.io/marcodiianni9631/horntest:latest horntest
 ```
 
 From the folder that contains your contract:
 
 ```bash
-docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work smarthorntest bash /opt/smt/smarthorntest/smarthorntest_completo.sh MyContract.sol -f myFunction
+docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work horntest bash /opt/smt/smarthorntest/smarthorntest_completo.sh MyContract.sol -f myFunction
 ```
 
 The results are written to `MyContract_completo/` in the same folder (see [What it does](#what-it-does)).
@@ -94,7 +94,7 @@ The default timeout and maxdepth are read from `smarthorntest.conf`.
 ## Without Docker
 
 ```bash
-git clone --depth 1 https://github.com/MarcoDiIanni9631/SmartHornTest.git smarthorntest
+git clone --depth 1 https://github.com/MarcoDiIanni9631/HornTest.git smarthorntest
 cd smarthorntest
 bash script/install.sh
 bash smarthorntest_completo.sh path/to/MyContract.sol -f myFunction

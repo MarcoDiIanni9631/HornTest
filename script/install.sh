@@ -1,5 +1,5 @@
 #!/bin/bash
-# install.sh: sets up what the SmartHornTest pipeline needs
+# install.sh: sets up what the HornTest pipeline needs
 # (grey, yul-chc, swi-prolog-z3, Z3, forge-std) as sibling folders of this
 # repo, and compiles the SWI-Prolog/Z3 bridge. At the end it checks the
 # tools it does not install (solc, VeriMAP, Foundry, z3-solver, chcviz) and
@@ -34,7 +34,7 @@ ARCHIVE_URL="${ARCHIVE_URL:-https://github.com/Z3Prover/z3/releases/download/z3-
 SKIP_Z3="${SKIP_Z3:-0}"
 
 echo "=================================================="
-echo "Installing SmartHornTest in: $PROJECTS_ROOT"
+echo "Installing HornTest in: $PROJECTS_ROOT"
 echo "=================================================="
 
 # ------------------------------------------------------------------

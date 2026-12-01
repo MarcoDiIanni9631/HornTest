@@ -50,7 +50,7 @@ PAGE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartHornTest benchmark</title>
+<title>HornTest benchmark</title>
 <style>
   body { font-family: -apple-system, Segoe UI, Helvetica, Arial, sans-serif; margin: 2rem; color: #1a1a1a; background: #fafafa; }
   h1 { margin-bottom: 0.2rem; }
@@ -94,7 +94,7 @@ PAGE = r"""<!doctype html>
 </style>
 </head>
 <body>
-<h1>SmartHornTest benchmark</h1>
+<h1>HornTest benchmark</h1>
 <div id="benchmarks"></div>
 <h2>Foundry: test cases run on the original contracts</h2>
 <p class="muted">A negative test case is confirmed if the call fails with panic 0x01 (assertion failed), a positive one if the call succeeds.</p>
@@ -112,7 +112,7 @@ PAGE = r"""<!doctype html>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const DATA = JSON.parse(document.getElementById("data").textContent);
-const TOOLS = [["solcmc", "SmartHornTest, SolCMC"], ["yul2chc", "SmartHornTest, yul2chc"], ["mythril", "Mythril"], ["manticore", "Manticore"], ["soltg", "SolTG"]];
+const TOOLS = [["solcmc", "HornTest, SolCMC"], ["yul2chc", "HornTest, yul2chc"], ["mythril", "Mythril"], ["manticore", "Manticore"], ["soltg", "SolTG"]];
 const OUT = [["correct", "#2f9e44"], ["bug missed", "#e03131"], ["bug needs several calls", "#f08c00"],
              ["false alarm", "#7048e8"], ["timeout", "#fab005"], ["not analyzed", "#adb5bd"], ["no expected answer", "#dee2e6"]];
 const COLOR = Object.fromEntries(OUT);

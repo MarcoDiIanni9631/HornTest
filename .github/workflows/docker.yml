@@ -1,6 +1,6 @@
-# Builds the SmartHornTest Docker image and publishes it on the GitHub
+# Builds the HornTest Docker image and publishes it on the GitHub
 # Container Registry (ghcr.io), free for public repositories.
-# Goes in .github/workflows/docker.yml of the SmartHornTest repository;
+# Goes in .github/workflows/docker.yml of the HornTest repository;
 # the Dockerfile is expected in docker/.
 name: docker
 
@@ -28,11 +28,11 @@ jobs:
         with:
           context: docker
           push: true
-          tags: ghcr.io/marcodiianni9631/smarthorntest:latest
+          tags: ghcr.io/marcodiianni9631/horntest:latest
       # quick check: the running example of the thesis, both routes
       - name: smoke test
         run: |
           mkdir -p /tmp/t && cp docker/example/RewardSystem.sol /tmp/t/
-          docker run --rm -v /tmp/t:/work ghcr.io/marcodiianni9631/smarthorntest:latest \
+          docker run --rm -v /tmp/t:/work ghcr.io/marcodiianni9631/horntest:latest \
             bash /opt/smt/smarthorntest/smarthorntest_completo.sh RewardSystem.sol -f claimRewards -t 600 -d 100 | tee /tmp/t/out.txt
           grep -c "confermati 10 su 10" /tmp/t/out.txt | grep -q 2

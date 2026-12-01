@@ -1,5 +1,5 @@
 #!/bin/bash
-# config.sh — machine-specific paths for the SmartHornTest pipeline.
+# config.sh — machine-specific paths for the HornTest pipeline.
 #
 # Sourced by step1_grey.sh, step2_yul2chc.sh, step3_transform.sh and
 # InterpreterAnalysis5.2.sh. Not meant to be run directly.

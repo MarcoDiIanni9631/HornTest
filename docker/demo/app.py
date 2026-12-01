@@ -1,7 +1,7 @@
-"""SmartHornTest online demo.
+"""HornTest online demo.
 
 Upload (or paste) a Solidity contract, choose the function, and get:
-  - the test cases found by SmartHornTest (yul2chc route, and SolCMC route),
+  - the test cases found by HornTest (yul2chc route, and SolCMC route),
     with their input constraints;
   - the result of the Foundry tests on the original contract;
   - the ChcViz pages: CHC graph with the path of each test, and the
@@ -77,7 +77,7 @@ def page(title, body, head=""):
 @app.get("/")
 def index():
     body = f"""
-<h1>SmartHornTest</h1>
+<h1>HornTest</h1>
 <p>Test generation for Solidity smart contracts from Constrained Horn Clauses.
 Paste a contract with at least one <code>assert</code> in a public function.
 Each path found becomes a test case: a <b>negative</b> test makes an assert fail,
@@ -91,9 +91,9 @@ a <b>positive</b> test ends without failing any assert.</p>
 </form>
 <p class="mut">Demo limits: {TIMEOUT} s per route, depth bound {MAXDEPTH}, one analysis at a time,
 one call at a time (no sequences of transactions), no arrays, mappings or structs in the parameters.
-Source code: <a href="https://github.com/MarcoDiIanni9631/SmartHornTest">github.com/MarcoDiIanni9631/SmartHornTest</a>.</p>
+Source code: <a href="https://github.com/MarcoDiIanni9631/HornTest">github.com/MarcoDiIanni9631/HornTest</a>.</p>
 """
-    return page("SmartHornTest", body)
+    return page("HornTest", body)
 
 
 def contract_name(src):

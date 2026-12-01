@@ -1,4 +1,4 @@
-# How SmartHornTest works
+# How HornTest works
 
 ## The two routes
 

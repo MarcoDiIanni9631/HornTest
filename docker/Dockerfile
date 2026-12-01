@@ -1,8 +1,8 @@
-# SmartHornTest: all the tools of the pipeline in one image.
+# HornTest: all the tools of the pipeline in one image.
 # Versions are the ones used in the thesis (Chapter 5).
 #
-# Build:  docker build -t smarthorntest .
-# Run:    docker run --rm -it -v "$PWD":/work smarthorntest
+# Build:  docker build -t horntest .
+# Run:    docker run --rm -it -v "$PWD":/work horntest
 
 # ---------------------------------------------------------------
 # 1. Base: the official SWI-Prolog image (thesis: 9.3.31, which has no amd64
@@ -37,13 +37,13 @@ RUN curl -sL -o /usr/local/bin/solc \
         | tar -xz -C /usr/local/bin
 
 # ---------------------------------------------------------------
-# 5. SmartHornTest and its dependencies, with install.sh
+# 5. HornTest and its dependencies, with install.sh
 #    (grey, yul-chc branch thesis, swi-prolog-z3 bridge, forge-std)
 # ---------------------------------------------------------------
 WORKDIR /opt/smt
 # SMARTHORNTEST_REF: the commit to use (default: the one tested on 30/11/2026)
 ARG SMARTHORNTEST_REF=c0deeae1
-RUN git clone https://github.com/MarcoDiIanni9631/SmartHornTest.git smarthorntest \
+RUN git clone https://github.com/MarcoDiIanni9631/HornTest.git smarthorntest \
     && git -C smarthorntest checkout -q "$SMARTHORNTEST_REF" \
     && bash smarthorntest/script/install.sh
 

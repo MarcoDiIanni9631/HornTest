@@ -6,7 +6,7 @@ Not needed if you use the [Docker image](../README.md#quick-start-with-docker-ea
 
 **1. Clone this repo**
 ```bash
-git clone --depth 1 https://github.com/MarcoDiIanni9631/SmartHornTest.git smarthorntest
+git clone --depth 1 https://github.com/MarcoDiIanni9631/HornTest.git smarthorntest
 cd smarthorntest
 ```
 
