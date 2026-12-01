@@ -26,6 +26,7 @@ ESEMPIO
   smarthorntest-completo provaCompleto21Ottobre/Bonus.sol -f addBonus
 
 DOPO (cartella <nome>_completo/)
+  riepilogo.txt        quello che e' uscito a schermo (test trovati, esito Foundry, coverage)
   comandi.txt          tutti i comandi lanciati, in ordine (si possono rilanciare uno a uno)
   originale/           il contratto come l'hai scritto
   <nome>.sol           il contratto con vgood (quello analizzato)
@@ -55,10 +56,13 @@ nota() { echo "# $*" >> $C; }
 cmd() { echo "$1" >> $C; (eval "$1"); }
 cmdq() { echo "$1" >> $C; (eval "$1") > /dev/null; }
 
+rm -rf "$O"; mkdir -p "$O/originale"; cp "$FILE" "$O/originale/$N.sol"
+# quello che esce a schermo va anche in riepilogo.txt
+exec > >(tee "$O/riepilogo.txt"); TEE=$!
+trap 'exec >&-; wait $TEE' EXIT
 echo "Contratto: $FILE"
 echo "Parametri: funzione $F (strada yul2chc), timeout $T s, ${MD:-nessun maxdepth}, strade: $STRADE, vgood: $VGOOD"
 echo "Risultati in: $O"
-rm -rf "$O"; mkdir -p "$O/originale"; cp "$FILE" "$O/originale/$N.sol"
 { echo "# Comandi lanciati da smarthorntest-completo il $(date '+%d/%m/%Y %H:%M')"
   echo "# Contratto: $FILE"
   echo "# Parametri: funzione $F (strada yul2chc), timeout $T s, ${MD:-nessun maxdepth}, strade: $STRADE, vgood: $VGOOD"
@@ -136,4 +140,4 @@ P
   cmd "cd $O/cov_$s && forge coverage --offline --match-path 'test/*' --no-match-coverage 'test/' --report summary --report lcov > ../coverage_$s.txt 2>&1"
   grep -E "^\| (File|src/)" $O/coverage_$s.txt | sed 's/^/  /'
 done
-echo; echo "Fatto. Tutto in $O"; echo "Comandi lanciati: $C"
+echo; echo "Fatto. Tutto in $O"; echo "Riepilogo: $O/riepilogo.txt"; echo "Comandi lanciati: $C"

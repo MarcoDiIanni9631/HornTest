@@ -64,6 +64,7 @@ Everything is written to `path/to/MyContract_completo/`:
 
 | Path | Contents |
 |---|---|
+| `riepilogo.txt` | what was printed on the screen: test cases, Foundry results, coverage |
 | `comandi.txt` | every command that was run, in order (each line can be run again on its own) |
 | `originale/` | the contract as it was given |
 | `MyContract.sol` | the contract with the `vgood` marker (the one analysed) |
