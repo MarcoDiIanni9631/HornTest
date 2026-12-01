@@ -1,0 +1,4 @@
+# generated reports and outputs: do not count them in the GitHub language bar
+benchmark/**/*.html linguist-generated
+experiments/** linguist-generated
+*.smt2 linguist-generated
