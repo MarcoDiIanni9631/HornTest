@@ -7,6 +7,10 @@ Benchmark and results of the evaluation of SmartHornTest.
 | `soltg/` | regression benchmark of SolTG | 71 | 24 |
 | `smtchecker/` | SMTChecker tests of the Solidity compiler | 135 | 51 |
 
+The folder `chccomp/` has the results of the meta-interpreter on the CHC
+problems of CHC-COMP 2024 (LIA and LIA-Lin), which do not come from smart
+contracts: see `chccomp/README.md`.
+
 Each file has one contract and at least one assertion in a public function;
 contracts with mappings, arrays, structs, inline assembly, external calls or
 `address(this).balance` are left out, as well as those whose bug needs more
