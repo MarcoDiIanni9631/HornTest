@@ -1,6 +1,6 @@
 # Experiments
 
-Benchmark and results of the evaluation of SmartHornTest.
+Benchmark and results of the evaluation of HornTest.
 
 | folder | origin | contracts | with a bug |
 |---|---|---|---|
@@ -26,7 +26,7 @@ and the test cases found with the two routes (`solcmc.test_cases.json`,
 `yul2chc.test_cases.json`).
 
 `summary.csv` has one row per contract: the expected answer, the outcome of
-SmartHornTest (both routes), Mythril, Manticore and SolTG (official version,
+HornTest (both routes), Mythril, Manticore and SolTG (official version,
 same timeout), and the number of tests found.
 
 `foundry.csv` has one row per test case: the route, the values, the result of
