@@ -16,3 +16,11 @@ esperimenti/
 experiments/rerun/
 .yul.lock
 provaSmtSolcmc8Ottobre/
+
+# old local files, not part of the tool
+/tmp/
+/log.txt
+/docker_solcmc_updated
+/run_solcmc
+/test2/
+/script/mount_clai.sh
