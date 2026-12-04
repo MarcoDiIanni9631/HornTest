@@ -1,0 +1,10 @@
+{
+ "A": {
+  "kind": "negative",
+  "is_positive": false,
+  "values": [
+   "points == 4",
+   "currentBalance == 0"
+  ]
+ }
+}

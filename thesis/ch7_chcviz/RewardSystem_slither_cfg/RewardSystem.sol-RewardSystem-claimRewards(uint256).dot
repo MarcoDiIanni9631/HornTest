@@ -1,0 +1,86 @@
+digraph{
+0[label="Node Type: ENTRY_POINT 0
+"];
+0->1;
+1[label="Node Type: EXPRESSION 1
+
+EXPRESSION:
+require(bool,string)(points > 0,Points must be greater than zero)
+
+IRs:
+TMP_0(bool) = points > 0
+TMP_1(None) = SOLIDITY_CALL require(bool,string)(TMP_0,Points must be greater than zero)"];
+1->2;
+2[label="Node Type: IF 2
+
+EXPRESSION:
+points < 10
+
+IRs:
+TMP_2(bool) = points < 10
+CONDITION TMP_2"];
+2->5[label="True"];
+2->9[label="False"];
+3[label="Node Type: BEGIN_LOOP 3
+"];
+3->6;
+4[label="Node Type: END_LOOP 4
+"];
+4->10;
+5[label="Node Type: NEW VARIABLE 5
+
+EXPRESSION:
+i = 0
+
+IRs:
+i(uint256) := 0(uint256)"];
+5->3;
+6[label="Node Type: IF_LOOP 6
+
+EXPRESSION:
+i < points
+
+IRs:
+TMP_3(bool) = i < points
+CONDITION TMP_3"];
+6->7[label="True"];
+6->4[label="False"];
+7[label="Node Type: EXPRESSION 7
+
+EXPRESSION:
+currentBalance += points
+
+IRs:
+currentBalance(uint256) = currentBalance (c)+ points"];
+7->8;
+8[label="Node Type: EXPRESSION 8
+
+EXPRESSION:
+i ++
+
+IRs:
+TMP_4(uint256) := i(uint256)
+i(uint256) = i (c)+ 1"];
+8->6;
+9[label="Node Type: EXPRESSION 9
+
+EXPRESSION:
+currentBalance = currentBalance + (points * 2)
+
+IRs:
+TMP_5(uint256) = points (c)* 2
+TMP_6(uint256) = currentBalance (c)+ TMP_5
+currentBalance(uint256) := TMP_6(uint256)"];
+9->10;
+10[label="Node Type: END_IF 10
+"];
+10->11;
+11[label="Node Type: EXPRESSION 11
+
+EXPRESSION:
+assert(bool)(currentBalance < 5)
+
+IRs:
+TMP_7(bool) = currentBalance < 5
+TMP_8(None) = SOLIDITY_CALL assert(bool)(TMP_7)"];
+}

@@ -1,0 +1,48 @@
+# Comandi lanciati da smarthorntest-completo il 01/12/2026 01:32
+# Contratto: /work/RewardSystem.sol
+# Parametri: funzione claimRewards (strada yul2chc), timeout 1200 s, --maxdepth 100, strade: yul solcmc, vgood: si
+# Ogni riga si puo' copiare e rilanciare da sola, nell'ordine.
+
+# === 1. marcatore vgood ===
+python3 /opt/smt/smarthorntest/script/add_vgood.py /work/RewardSystem.sol /work/RewardSystem_completo/RewardSystem.sol
+
+# === 2. strada yul2chc (funzione claimRewards) ===
+# 2a. conversione: Solidity -> Yul -> CHC (.t_constr.pl)
+cd /opt/smt/smarthorntest && bash script/sol2analysis.sh --until-tpl --gen-aux --aux-hint _claimRewards_ /work/RewardSystem_completo/yul/RewardSystem/RewardSystem.sol > /work/RewardSystem_completo/yul/RewardSystem/_convert.log 2>&1
+# 2b. meta-interprete (target incorrect) + valori e vincoli (json)
+cd /opt/smt/smarthorntest && bash script/sol2analysis.sh --skip-convert --maxdepth 100 --varz3 --varclpq --timeout 1200 /work/RewardSystem_completo/yul/RewardSystem/RewardSystem.sol incorrect > /work/RewardSystem_completo/yul/RewardSystem/_analisi.log 2>&1
+
+# === 3. strada SolCMC (tutte le funzioni, una transazione) ===
+# 3a. solc scrive la query CHC (SMT-LIB)
+cd /work/RewardSystem_completo/solcmc/RewardSystem && solc RewardSystem.sol --model-checker-engine chc --model-checker-solvers smtlib2 --model-checker-print-query --model-checker-targets assert > solc_query.txt 2>&1
+# (lo script estrae l'ultima query da solc_query.txt in RewardSystem_solc.smt2)
+# 3b. gli assert diventano obiettivi da raggiungere
+python3 /opt/smt/smarthorntest/script/solcmc_assume_asserts.py /work/RewardSystem_completo/solcmc/RewardSystem/RewardSystem_solc.smt2 /work/RewardSystem_completo/solcmc/RewardSystem/RewardSystem.smt2 > /work/RewardSystem_completo/solcmc/RewardSystem/assume.log 2>&1
+# 3c. SMT-LIB -> Prolog (smt2map di VeriMAP)
+cd /opt/smt/verimap && ./scripts/smt2map /work/RewardSystem_completo/solcmc/RewardSystem/RewardSystem.smt2 > /work/RewardSystem_completo/solcmc/RewardSystem/smt2map.log 2>&1
+# 3d. Prolog -> CHC per il meta-interprete (.chc.pl)
+swipl -q -g main -t halt /opt/smt/smarthorntest/script/smt2pl_to_constr.pl -- --single-tx /work/RewardSystem_completo/solcmc/RewardSystem/RewardSystem.smt2.pl /work/RewardSystem_completo/solcmc/RewardSystem/RewardSystem.chc.pl > /work/RewardSystem_completo/solcmc/RewardSystem/convert.log 2>&1
+# 3e. meta-interprete (target ff)
+cd /opt/smt/smarthorntest/script && bash InterpreterAnalysis5.2.sh --maxdepth 100 --timeout 1200 /work/RewardSystem_completo/solcmc/RewardSystem/RewardSystem.chc.pl ff > /work/RewardSystem_completo/solcmc/RewardSystem/interp.log 2>&1
+# 3f. valori e vincoli (json)
+python3 /opt/smt/smarthorntest/script/solcmc_zmiout2json.py /work/RewardSystem_completo/solcmc/RewardSystem > /work/RewardSystem_completo/solcmc/RewardSystem/json.log 2>&1
+
+# === 4. Foundry (yul): test eseguiti sul contratto originale ===
+python3 /opt/smt/smarthorntest/script/witnesses2foundry.py --forge-std /work/RewardSystem_completo/foundry_yul /work/RewardSystem_completo/yul
+cp /work/RewardSystem.sol /work/RewardSystem_completo/foundry_yul/src/yul__RewardSystem.sol
+cd /work/RewardSystem_completo/foundry_yul && forge test --offline --match-path 'test/*' --json > forge.json 2> forge.err
+
+# === 5. coverage (yul) ===
+python3 /opt/smt/smarthorntest/script/witnesses2foundry.py --coverage /work/RewardSystem_completo/cov_yul /work/RewardSystem_completo/yul
+cp /work/RewardSystem.sol /work/RewardSystem_completo/cov_yul/src/yul__RewardSystem.sol
+cd /work/RewardSystem_completo/cov_yul && forge coverage --offline --match-path 'test/*' --no-match-coverage 'test/' --report summary --report lcov > ../coverage_yul.txt 2>&1
+
+# === 4. Foundry (solcmc): test eseguiti sul contratto originale ===
+python3 /opt/smt/smarthorntest/script/witnesses2foundry.py --forge-std /work/RewardSystem_completo/foundry_solcmc /work/RewardSystem_completo/solcmc
+cp /work/RewardSystem.sol /work/RewardSystem_completo/foundry_solcmc/src/solcmc__RewardSystem.sol
+cd /work/RewardSystem_completo/foundry_solcmc && forge test --offline --match-path 'test/*' --json > forge.json 2> forge.err
+
+# === 5. coverage (solcmc) ===
+python3 /opt/smt/smarthorntest/script/witnesses2foundry.py --coverage /work/RewardSystem_completo/cov_solcmc /work/RewardSystem_completo/solcmc
+cp /work/RewardSystem.sol /work/RewardSystem_completo/cov_solcmc/src/solcmc__RewardSystem.sol
+cd /work/RewardSystem_completo/cov_solcmc && forge coverage --offline --match-path 'test/*' --no-match-coverage 'test/' --report summary --report lcov > ../coverage_solcmc.txt 2>&1

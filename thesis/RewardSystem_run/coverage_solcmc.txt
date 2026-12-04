@@ -1,0 +1,30 @@
+Warning: optimizer settings have been disabled for accurate coverage reports, if you encounter "stack too deep" errors, consider using `--ir-minimum` which enables viaIR with minimum optimization resolving most of the errors
+Compiling 21 files with Solc 0.8.29
+Solc 0.8.29 finished in 2.16s
+Compiler run successful!
+Analysing contracts...
+Running tests...
+
+Ran 10 tests for test/solcmc__RewardSystem.t.sol:Witnesses_RewardSystem
+[PASS] test_negative_1() (gas: 32437)
+[PASS] test_negative_2() (gas: 32926)
+[PASS] test_negative_3() (gas: 33348)
+[PASS] test_negative_4() (gas: 33880)
+[PASS] test_negative_5() (gas: 34368)
+[PASS] test_negative_6() (gas: 34833)
+[PASS] test_negative_7() (gas: 35301)
+[PASS] test_negative_8() (gas: 31615)
+[PASS] test_positive_10() (gas: 31975)
+[PASS] test_positive_9() (gas: 31552)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 1.14ms (2.30ms CPU time)
+
+Ran 1 test suite in 3.01ms (1.14ms CPU time): 10 tests passed, 0 failed, 0 skipped (10 total tests)
+
+╭------------------------------+---------------+---------------+--------------+---------------╮
+| File                         | % Lines       | % Statements  | % Branches   | % Funcs       |
++=============================================================================================+
+| src/solcmc__RewardSystem.sol | 100.00% (7/7) | 100.00% (8/8) | 75.00% (3/4) | 100.00% (1/1) |
+|------------------------------+---------------+---------------+--------------+---------------|
+| Total                        | 100.00% (7/7) | 100.00% (8/8) | 75.00% (3/4) | 100.00% (1/1) |
+╰------------------------------+---------------+---------------+--------------+---------------╯
+Wrote LCOV report.

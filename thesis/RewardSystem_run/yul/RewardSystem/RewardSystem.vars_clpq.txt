@@ -1,0 +1,111 @@
+================ TEST #1 ================
+=== CONCRETE VALUES ===
+  points == 9
+  currentBalance == 0
+
+=== PROJECTED CONSTRAINTS (CLP(Q)) ===
+  points!=0
+  currentBalance=9*points
+  points>8
+  points=<9
+
+================ TEST #2 ================
+=== CONCRETE VALUES ===
+  points == 8
+  currentBalance == 0
+
+=== PROJECTED CONSTRAINTS (CLP(Q)) ===
+  points!=0
+  currentBalance=8*points
+  points>7
+  points=<8
+
+================ TEST #3 ================
+=== CONCRETE VALUES ===
+  points == 7
+  currentBalance == 0
+
+=== PROJECTED CONSTRAINTS (CLP(Q)) ===
+  points!=0
+  currentBalance=7*points
+  points>6
+  points=<7
+
+================ TEST #4 ================
+=== CONCRETE VALUES ===
+  points == 6
+  currentBalance == 0
+
+=== PROJECTED CONSTRAINTS (CLP(Q)) ===
+  points!=0
+  currentBalance=6*points
+  points>5
+  points=<6
+
+================ TEST #5 ================
+=== CONCRETE VALUES ===
+  points == 5
+  currentBalance == 0
+
+=== PROJECTED CONSTRAINTS (CLP(Q)) ===
+  points!=0
+  currentBalance=5*points
+  points>4
+  points=<5
+
+================ TEST #6 ================
+=== CONCRETE VALUES ===
+  points == 4
+  currentBalance == 0
+
+=== PROJECTED CONSTRAINTS (CLP(Q)) ===
+  points!=0
+  currentBalance=4*points
+  points>3
+  points=<4
+
+================ TEST #7 ================
+=== CONCRETE VALUES ===
+  points == 3
+  currentBalance == 0
+
+=== PROJECTED CONSTRAINTS (CLP(Q)) ===
+  points!=0
+  currentBalance=3*points
+  points>2
+  points=<3
+
+================ TEST #8 ================
+[POSITIVE WITNESS — verimapGood]
+=== CONCRETE VALUES ===
+  points == 2
+  currentBalance == 0
+
+=== PROJECTED CONSTRAINTS (CLP(Q)) ===
+  points!=0
+  currentBalance=2*points
+  points>1
+  points=<2
+
+================ TEST #9 ================
+[POSITIVE WITNESS — verimapGood]
+=== CONCRETE VALUES ===
+  points == 1
+  currentBalance == 0
+
+=== PROJECTED CONSTRAINTS (CLP(Q)) ===
+  points!=0
+  currentBalance=points
+  points>0
+  points=<1
+
+================ TEST #10 ================
+=== CONCRETE VALUES ===
+  points == 10
+  currentBalance == 0
+
+=== PROJECTED CONSTRAINTS (CLP(Q)) ===
+  points!=0
+  currentBalance=2*points
+  points>=10
+

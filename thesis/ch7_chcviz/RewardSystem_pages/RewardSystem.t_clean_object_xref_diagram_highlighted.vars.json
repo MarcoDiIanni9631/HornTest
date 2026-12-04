@@ -1,0 +1,18 @@
+{
+ "A": {
+  "kind": "negative",
+  "is_positive": false,
+  "values": [
+   "points == 9",
+   "currentBalance == 0"
+  ]
+ },
+ "B": {
+  "kind": "positive",
+  "is_positive": true,
+  "values": [
+   "points == 2",
+   "currentBalance == 0"
+  ]
+ }
+}

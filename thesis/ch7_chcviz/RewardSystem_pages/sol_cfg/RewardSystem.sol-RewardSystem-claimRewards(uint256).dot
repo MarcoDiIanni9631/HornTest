@@ -1,0 +1,111 @@
+digraph{
+0[label="Node Type: ENTRY_POINT 0
+"];
+0->1;
+1[label="Node Type: NEW VARIABLE 1
+
+EXPRESSION:
+vgood = 42
+
+IRs:
+vgood(uint256) := 42(uint256)"];
+1->2;
+2[label="Node Type: EXPRESSION 2
+
+EXPRESSION:
+require(bool,string)(points > 0,Points must be greater than zero)
+
+IRs:
+TMP_0(bool) = points > 0
+TMP_1(None) = SOLIDITY_CALL require(bool,string)(TMP_0,Points must be greater than zero)"];
+2->3;
+3[label="Node Type: IF 3
+
+EXPRESSION:
+points < 10
+
+IRs:
+TMP_2(bool) = points < 10
+CONDITION TMP_2"];
+3->6[label="True"];
+3->10[label="False"];
+4[label="Node Type: BEGIN_LOOP 4
+"];
+4->7;
+5[label="Node Type: END_LOOP 5
+"];
+5->11;
+6[label="Node Type: NEW VARIABLE 6
+
+EXPRESSION:
+i = 0
+
+IRs:
+i(uint256) := 0(uint256)"];
+6->4;
+7[label="Node Type: IF_LOOP 7
+
+EXPRESSION:
+i < points
+
+IRs:
+TMP_3(bool) = i < points
+CONDITION TMP_3"];
+7->8[label="True"];
+7->5[label="False"];
+8[label="Node Type: EXPRESSION 8
+
+EXPRESSION:
+currentBalance += points
+
+IRs:
+currentBalance(uint256) = currentBalance (c)+ points"];
+8->9;
+9[label="Node Type: EXPRESSION 9
+
+EXPRESSION:
+i ++
+
+IRs:
+TMP_4(uint256) := i(uint256)
+i(uint256) = i (c)+ 1"];
+9->7;
+10[label="Node Type: EXPRESSION 10
+
+EXPRESSION:
+currentBalance = currentBalance + (points * 2)
+
+IRs:
+TMP_5(uint256) = points (c)* 2
+TMP_6(uint256) = currentBalance (c)+ TMP_5
+currentBalance(uint256) := TMP_6(uint256)"];
+10->11;
+11[label="Node Type: END_IF 11
+"];
+11->12;
+12[label="Node Type: EXPRESSION 12
+
+EXPRESSION:
+assert(bool)(currentBalance < 5)
+
+IRs:
+TMP_7(bool) = currentBalance < 5
+TMP_8(None) = SOLIDITY_CALL assert(bool)(TMP_7)"];
+12->13;
+13[label="Node Type: EXPRESSION 13
+
+EXPRESSION:
+vgood = 1042
+
+IRs:
+vgood(uint256) := 1042(uint256)"];
+13->14;
+14[label="Node Type: EXPRESSION 14
+
+EXPRESSION:
+assert(bool)(vgood < 20)
+
+IRs:
+TMP_9(bool) = vgood < 20
+TMP_10(None) = SOLIDITY_CALL assert(bool)(TMP_9)"];
+}
