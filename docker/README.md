@@ -45,6 +45,13 @@ CHC graph with the paths of the tests, and the Solidity control-flow graph
 
 Open `MyContract_completo/yul/MyContract/dot_dias/MyContract_alltests_index.html` in a browser.
 
+For the SolCMC route, `--highlight` builds the graph and one page per test in
+the same run:
+
+    docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work horntest bash /opt/smt/smarthorntest/script/solcmc_route.sh /work/MyContract.sol --highlight --timeout 600 --maxdepth 100
+
+The pages are in `solcmc/MyContract/dot_dias/` (index: `MyContract_alltests_index.html`).
+
 Benchmark of the thesis (all of it takes several hours; a filter selects a part):
 
     docker run --rm --user $(id -u):$(id -g) -e HOME=/tmp -v "$PWD":/work horntest bash /opt/smt/smarthorntest/experiments/run_all.sh /work/rerun soltg/sanity
