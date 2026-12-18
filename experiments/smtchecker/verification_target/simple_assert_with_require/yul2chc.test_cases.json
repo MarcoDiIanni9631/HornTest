@@ -15,15 +15,19 @@
             "a == 0"
           ],
           "constraints_z3": [
+            "0 <= a",
             "a <= 9"
           ],
           "constraints_clpq": [
+            "a>=0",
             "a<10"
           ],
           "constraints_z3_start": [
+            "0 <= a",
             "a <= 9"
           ],
           "constraints_clpq_start": [
+            "a>=0",
             "a<10"
           ]
         }

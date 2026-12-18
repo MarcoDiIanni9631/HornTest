@@ -14,21 +14,29 @@
           "kind": "negative",
           "concrete_values": [
             "x == 10",
-            "b == 2"
+            "b == false"
           ],
           "constraints_z3": [
-            "x >= 10",
-            "x <= 16"
+            "0 <= b",
+            "1 >= b",
+            "x <= 16",
+            "x >= 10"
           ],
           "constraints_clpq": [
+            "b>=0",
+            "b=<1",
             "x>=10",
             "x<17"
           ],
           "constraints_z3_start": [
-            "x >= 10",
-            "x <= 16"
+            "0 <= b",
+            "1 >= b",
+            "x <= 16",
+            "x >= 10"
           ],
           "constraints_clpq_start": [
+            "b>=0",
+            "b=<1",
             "x>=10",
             "x<17"
           ]
@@ -38,23 +46,31 @@
           "kind": "positive",
           "concrete_values": [
             "x == 17",
-            "b == 2"
+            "b == false"
           ],
           "constraints_z3": [
-            "x <= 99",
-            "x >= 17"
+            "0 <= b",
+            "1 >= b",
+            "x >= 17",
+            "x <= 99"
           ],
           "constraints_clpq": [
-            "x>=17",
-            "x<100"
+            "b>=0",
+            "b=<1",
+            "x<100",
+            "x>=17"
           ],
           "constraints_z3_start": [
-            "x <= 99",
-            "x >= 17"
+            "0 <= b",
+            "1 >= b",
+            "x >= 17",
+            "x <= 99"
           ],
           "constraints_clpq_start": [
-            "x>=17",
-            "x<100"
+            "b>=0",
+            "b=<1",
+            "x<100",
+            "x>=17"
           ]
         }
       ]

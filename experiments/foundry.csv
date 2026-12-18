@@ -32,10 +32,9 @@ soltg,constructors,constructor_5,solcmc,"g5(uint,uint)",test_positive_9(),positi
 soltg,control_flow,branches_assert_condition_2,solcmc,f(uint),test_positive_1(),positive,x == 11,PASS,,confirmed
 soltg,control_flow,branches_assert_condition_2,solcmc,f(uint),test_positive_2(),positive,x == 3,PASS,,confirmed
 soltg,control_flow,branches_assert_condition_2,solcmc,f(uint),test_positive_3(),positive,x == 0,PASS,,confirmed
-soltg,control_flow,branches_assert_condition_2,yul2chc,f(uint),test_negative_3(),negative,x == -1,FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: x: -1 fuori dal range di uint256",not confirmed: value out of the type
 soltg,control_flow,branches_assert_condition_2,yul2chc,f(uint),test_positive_1(),positive,x == 11,PASS,,confirmed
 soltg,control_flow,branches_assert_condition_2,yul2chc,f(uint),test_positive_2(),positive,x == 3,PASS,,confirmed
-soltg,control_flow,branches_assert_condition_2,yul2chc,f(uint),test_positive_4(),positive,x == 0,PASS,,confirmed
+soltg,control_flow,branches_assert_condition_2,yul2chc,f(uint),test_positive_3(),positive,x == 0,PASS,,confirmed
 soltg,control_flow,branches_in_modifiers_2,solcmc,f(),test_positive_1(),positive,x == 0,PASS,,confirmed
 soltg,control_flow,branches_in_modifiers_2,solcmc,set(uint),test_positive_2(),positive,"x == 0, _x == 0",PASS,,confirmed
 soltg,control_flow,branches_inside_modifiers_1,solcmc,g(),test_negative_1(),negative,x == 0,FAIL,panic: assertion failed (0x01),confirmed
@@ -70,8 +69,8 @@ soltg,control_flow,nested_if,solcmc,"f(uint256,uint256)",test_positive_3(),posit
 soltg,control_flow,nested_if,solcmc,"f(uint256,uint256)",test_positive_4(),positive,"a == 2, b == 0",PASS,,confirmed
 soltg,control_flow,nested_if,yul2chc,"f(uint256,uint256)",test_negative_4(),negative,"a == 0, b == 2",FAIL,panic: assertion failed (0x01),confirmed
 soltg,control_flow,nested_if,yul2chc,"f(uint256,uint256)",test_positive_1(),positive,"a == 2, b == 0",PASS,,confirmed
-soltg,control_flow,nested_if,yul2chc,"f(uint256,uint256)",test_positive_2(),positive,"a == 3, b == 0",PASS,,confirmed
-soltg,control_flow,nested_if,yul2chc,"f(uint256,uint256)",test_positive_3(),positive,"a == 5, b == 3",PASS,,confirmed
+soltg,control_flow,nested_if,yul2chc,"f(uint256,uint256)",test_positive_2(),positive,"a == 0, b == 0",PASS,,confirmed
+soltg,control_flow,nested_if,yul2chc,"f(uint256,uint256)",test_positive_3(),positive,"a == 5, b == 0",PASS,,confirmed
 soltg,control_flow,return_1,solcmc,f(),test_positive_1(),positive,,PASS,,confirmed
 soltg,control_flow,return_1,yul2chc,f(),test_positive_1(),positive,,PASS,,confirmed
 soltg,control_flow,return_1_fail,solcmc,f(),test_negative_1(),negative,,FAIL,panic: assertion failed (0x01),confirmed
@@ -81,7 +80,7 @@ soltg,control_flow,return_2_fail,solcmc,f(),test_negative_1(),negative,c == 0,FA
 soltg,control_flow,return_in_both_branches,solcmc,f(),test_positive_1(),positive,,PASS,,confirmed
 soltg,control_flow,return_in_both_branches,yul2chc,f(),test_positive_1(),positive,,PASS,,confirmed
 soltg,control_flow,revert_complex_flow,solcmc,"f(bool,uint)",test_negative_1(),negative,"b == 0, a == 0",FAIL,panic: assertion failed (0x01),confirmed
-soltg,control_flow,revert_complex_flow,yul2chc,"f(bool,uint)",test_negative_1(),negative,"b == false, a == 255",FAIL,panic: assertion failed (0x01),confirmed
+soltg,control_flow,revert_complex_flow,yul2chc,"f(bool,uint)",test_negative_1(),negative,"b == false, a == 0",FAIL,panic: assertion failed (0x01),confirmed
 soltg,control_flow,short_circuit_and,solcmc,g(),test_positive_1(),positive,x == 0,PASS,,confirmed
 soltg,control_flow,short_circuit_and,yul2chc,g(),test_positive_1(),positive,x == 0,PASS,,confirmed
 soltg,control_flow,short_circuit_and_fail,solcmc,g(),test_negative_1(),negative,x == 0,FAIL,panic: assertion failed (0x01),confirmed
@@ -95,15 +94,15 @@ soltg,control_flow,short_circuit_and_need_both_fail,yul2chc,g(),test_negative_1(
 soltg,control_flow,short_circuit_or_inside_branch,solcmc,g(bool),test_negative_1(),negative,"x == 0, a == 0",FAIL,panic: assertion failed (0x01),confirmed
 soltg,control_flow,short_circuit_or_inside_branch,solcmc,g(bool),test_positive_2(),positive,"x == 0, a == 1",PASS,,confirmed
 soltg,control_flow,short_circuit_or_inside_branch,yul2chc,g(bool),test_negative_1(),negative,"a == false, x == 0",FAIL,panic: assertion failed (0x01),confirmed
-soltg,control_flow,short_circuit_or_inside_branch,yul2chc,g(bool),test_positive_2(),positive,"a == 2, x == 0",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: a: 2 non e' un bool",not confirmed: value out of the type
+soltg,control_flow,short_circuit_or_inside_branch,yul2chc,g(bool),test_positive_2(),positive,"a == true, x == 0",PASS,,confirmed
 soltg,control_flow,simple_if,solcmc,"f(uint256,uint256)",test_positive_1(),positive,"a == 0, b == 0",PASS,,confirmed
 soltg,control_flow,simple_if,solcmc,"f(uint256,uint256)",test_positive_2(),positive,"a == 1, b == 0",PASS,,confirmed
-soltg,control_flow,simple_if,yul2chc,"f(uint256,uint256)",test_positive_1(),positive,"a == 0, b == 2",PASS,,confirmed
-soltg,control_flow,simple_if,yul2chc,"f(uint256,uint256)",test_positive_2(),positive,"a == 3, b == 2",PASS,,confirmed
+soltg,control_flow,simple_if,yul2chc,"f(uint256,uint256)",test_positive_1(),positive,"a == 0, b == 0",PASS,,confirmed
+soltg,control_flow,simple_if,yul2chc,"f(uint256,uint256)",test_positive_2(),positive,"a == 1, b == 0",PASS,,confirmed
 soltg,control_flow,simple_if2,solcmc,f(uint256),test_negative_1(),negative,a == 0,FAIL,panic: assertion failed (0x01),confirmed
 soltg,control_flow,simple_if2,solcmc,f(uint256),test_positive_2(),positive,a == 1,PASS,,confirmed
 soltg,control_flow,simple_if2,yul2chc,f(uint256),test_negative_1(),negative,a == 0,FAIL,panic: assertion failed (0x01),confirmed
-soltg,control_flow,simple_if2,yul2chc,f(uint256),test_positive_2(),positive,a == 2,PASS,,confirmed
+soltg,control_flow,simple_if2,yul2chc,f(uint256),test_positive_2(),positive,a == 1,PASS,,confirmed
 soltg,control_flow,simple_if_state_var,solcmc,check(),test_negative_1(),negative,x == 0,FAIL,panic: assertion failed (0x01),confirmed
 soltg,control_flow,test_same_branch_twice,solcmc,f(),test_negative_1(),negative,,FAIL,panic: assertion failed (0x01),confirmed
 soltg,control_flow,test_same_branch_twice,yul2chc,f(),test_negative_1(),negative,,FAIL,panic: assertion failed (0x01),confirmed
@@ -165,6 +164,17 @@ soltg,loops,do_while_1_fail,solcmc,f(uint),test_positive_6(),positive,x == 5,PAS
 soltg,loops,do_while_1_fail,solcmc,f(uint),test_positive_7(),positive,x == 4,PASS,,confirmed
 soltg,loops,do_while_1_fail,solcmc,f(uint),test_positive_8(),positive,x == 3,PASS,,confirmed
 soltg,loops,do_while_1_fail,solcmc,f(uint),test_positive_9(),positive,x == 2,PASS,,confirmed
+soltg,loops,do_while_1_fail,yul2chc,f(uint),test_negative_11(),negative,x == 13,FAIL,panic: assertion failed (0x01),confirmed
+soltg,loops,do_while_1_fail,yul2chc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
+soltg,loops,do_while_1_fail,yul2chc,f(uint),test_positive_10(),positive,x == 9,PASS,,confirmed
+soltg,loops,do_while_1_fail,yul2chc,f(uint),test_positive_2(),positive,x == 1,PASS,,confirmed
+soltg,loops,do_while_1_fail,yul2chc,f(uint),test_positive_3(),positive,x == 2,PASS,,confirmed
+soltg,loops,do_while_1_fail,yul2chc,f(uint),test_positive_4(),positive,x == 3,PASS,,confirmed
+soltg,loops,do_while_1_fail,yul2chc,f(uint),test_positive_5(),positive,x == 4,PASS,,confirmed
+soltg,loops,do_while_1_fail,yul2chc,f(uint),test_positive_6(),positive,x == 5,PASS,,confirmed
+soltg,loops,do_while_1_fail,yul2chc,f(uint),test_positive_7(),positive,x == 6,PASS,,confirmed
+soltg,loops,do_while_1_fail,yul2chc,f(uint),test_positive_8(),positive,x == 7,PASS,,confirmed
+soltg,loops,do_while_1_fail,yul2chc,f(uint),test_positive_9(),positive,x == 8,PASS,,confirmed
 soltg,loops,for_1_break,solcmc,"f(uint,bool)",test_positive_1(),positive,"x == 9, b == 1",PASS,,confirmed
 soltg,loops,for_1_break,solcmc,"f(uint,bool)",test_positive_10(),positive,"x == 0, b == 1",PASS,,confirmed
 soltg,loops,for_1_break,solcmc,"f(uint,bool)",test_positive_11(),positive,"x == 0, b == 0",PASS,,confirmed
@@ -176,6 +186,17 @@ soltg,loops,for_1_break,solcmc,"f(uint,bool)",test_positive_6(),positive,"x == 4
 soltg,loops,for_1_break,solcmc,"f(uint,bool)",test_positive_7(),positive,"x == 3, b == 1",PASS,,confirmed
 soltg,loops,for_1_break,solcmc,"f(uint,bool)",test_positive_8(),positive,"x == 2, b == 1",PASS,,confirmed
 soltg,loops,for_1_break,solcmc,"f(uint,bool)",test_positive_9(),positive,"x == 1, b == 1",PASS,,confirmed
+soltg,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_1(),positive,"x == 0, b == false",PASS,,confirmed
+soltg,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_10(),positive,"x == 8, b == true",PASS,,confirmed
+soltg,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_11(),positive,"x == 9, b == true",PASS,,confirmed
+soltg,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 0, b == true",PASS,,confirmed
+soltg,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_3(),positive,"x == 1, b == true",PASS,,confirmed
+soltg,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_4(),positive,"x == 2, b == true",PASS,,confirmed
+soltg,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_5(),positive,"x == 3, b == true",PASS,,confirmed
+soltg,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_6(),positive,"x == 4, b == true",PASS,,confirmed
+soltg,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_7(),positive,"x == 5, b == true",PASS,,confirmed
+soltg,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_8(),positive,"x == 6, b == true",PASS,,confirmed
+soltg,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_9(),positive,"x == 7, b == true",PASS,,confirmed
 soltg,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_negative_1(),negative,"x == 0, b == 0",FAIL,panic: assertion failed (0x01),confirmed
 soltg,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_positive_10(),positive,"x == 2, b == 1",PASS,,confirmed
 soltg,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_positive_11(),positive,"x == 1, b == 1",PASS,,confirmed
@@ -189,6 +210,17 @@ soltg,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_positive_7(),positive,"x
 soltg,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_positive_8(),positive,"x == 4, b == 1",PASS,,confirmed
 soltg,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_positive_9(),positive,"x == 3, b == 1",PASS,,confirmed
 soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_negative_1(),negative,"x == 0, b == false",FAIL,panic: assertion failed (0x01),confirmed
+soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_10(),positive,"x == 8, b == true",PASS,,confirmed
+soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_11(),positive,"x == 9, b == true",PASS,,confirmed
+soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_12(),positive,"x == 10, b == false",PASS,,confirmed
+soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 0, b == true",PASS,,confirmed
+soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_3(),positive,"x == 1, b == true",PASS,,confirmed
+soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_4(),positive,"x == 2, b == true",PASS,,confirmed
+soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_5(),positive,"x == 3, b == true",PASS,,confirmed
+soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_6(),positive,"x == 4, b == true",PASS,,confirmed
+soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_7(),positive,"x == 5, b == true",PASS,,confirmed
+soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_8(),positive,"x == 6, b == true",PASS,,confirmed
+soltg,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_9(),positive,"x == 7, b == true",PASS,,confirmed
 soltg,loops,for_1_continue,solcmc,"f(uint,bool)",test_positive_1(),positive,"x == 0, b == 1",PASS,,confirmed
 soltg,loops,for_1_continue,solcmc,"f(uint,bool)",test_positive_10(),positive,"x == 1, b == 0",PASS,,confirmed
 soltg,loops,for_1_continue,solcmc,"f(uint,bool)",test_positive_11(),positive,"x == 0, b == 0",PASS,,confirmed
@@ -226,6 +258,17 @@ soltg,loops,while_1_break,solcmc,"f(uint,bool)",test_positive_6(),positive,"x ==
 soltg,loops,while_1_break,solcmc,"f(uint,bool)",test_positive_7(),positive,"x == 3, b == 1",PASS,,confirmed
 soltg,loops,while_1_break,solcmc,"f(uint,bool)",test_positive_8(),positive,"x == 2, b == 1",PASS,,confirmed
 soltg,loops,while_1_break,solcmc,"f(uint,bool)",test_positive_9(),positive,"x == 1, b == 1",PASS,,confirmed
+soltg,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_1(),positive,"x == 0, b == false",PASS,,confirmed
+soltg,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_10(),positive,"x == 8, b == true",PASS,,confirmed
+soltg,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_11(),positive,"x == 9, b == true",PASS,,confirmed
+soltg,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 0, b == true",PASS,,confirmed
+soltg,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_3(),positive,"x == 1, b == true",PASS,,confirmed
+soltg,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_4(),positive,"x == 2, b == true",PASS,,confirmed
+soltg,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_5(),positive,"x == 3, b == true",PASS,,confirmed
+soltg,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_6(),positive,"x == 4, b == true",PASS,,confirmed
+soltg,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_7(),positive,"x == 5, b == true",PASS,,confirmed
+soltg,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_8(),positive,"x == 6, b == true",PASS,,confirmed
+soltg,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_9(),positive,"x == 7, b == true",PASS,,confirmed
 soltg,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_negative_1(),negative,"x == 0, b == 0",FAIL,panic: assertion failed (0x01),confirmed
 soltg,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_10(),positive,"x == 1, b == 1",PASS,,confirmed
 soltg,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_11(),positive,"x == 0, b == 1",PASS,,confirmed
@@ -237,6 +280,17 @@ soltg,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_6(),positive,
 soltg,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_7(),positive,"x == 4, b == 1",PASS,,confirmed
 soltg,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_8(),positive,"x == 3, b == 1",PASS,,confirmed
 soltg,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_9(),positive,"x == 2, b == 1",PASS,,confirmed
+soltg,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_negative_1(),negative,"x == 0, b == false",FAIL,panic: assertion failed (0x01),confirmed
+soltg,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_10(),positive,"x == 8, b == true",PASS,,confirmed
+soltg,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_11(),positive,"x == 9, b == true",PASS,,confirmed
+soltg,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 0, b == true",PASS,,confirmed
+soltg,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_3(),positive,"x == 1, b == true",PASS,,confirmed
+soltg,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_4(),positive,"x == 2, b == true",PASS,,confirmed
+soltg,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_5(),positive,"x == 3, b == true",PASS,,confirmed
+soltg,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_6(),positive,"x == 4, b == true",PASS,,confirmed
+soltg,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_7(),positive,"x == 5, b == true",PASS,,confirmed
+soltg,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_8(),positive,"x == 6, b == true",PASS,,confirmed
+soltg,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_9(),positive,"x == 7, b == true",PASS,,confirmed
 soltg,loops,while_1_continue,solcmc,"f(uint,bool)",test_positive_1(),positive,"x == 0, b == 1",PASS,,confirmed
 soltg,loops,while_1_continue,solcmc,"f(uint,bool)",test_positive_10(),positive,"x == 1, b == 0",PASS,,confirmed
 soltg,loops,while_1_continue,solcmc,"f(uint,bool)",test_positive_11(),positive,"x == 0, b == 0",PASS,,confirmed
@@ -252,8 +306,8 @@ soltg,loops,while_1_continue_fail,solcmc,"f(uint,bool)",test_negative_1(),negati
 soltg,loops,while_1_continue_fail,solcmc,"f(uint,bool)",test_negative_2(),negative,"x == 0, b == 1",FAIL,panic: assertion failed (0x01),confirmed
 soltg,loops,while_1_continue_fail,solcmc,"f(uint,bool)",test_positive_3(),positive,"x == 17, b == 0",PASS,,confirmed
 soltg,loops,while_1_continue_fail,solcmc,"f(uint,bool)",test_positive_4(),positive,"x == 0, b == 0",PASS,,confirmed
-soltg,loops,while_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_1(),negative,"x == 10, b == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 2 non e' un bool",not confirmed: value out of the type
-soltg,loops,while_1_continue_fail,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 17, b == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 2 non e' un bool",not confirmed: value out of the type
+soltg,loops,while_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_1(),negative,"x == 10, b == false",FAIL,panic: assertion failed (0x01),confirmed
+soltg,loops,while_1_continue_fail,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 17, b == false",PASS,,confirmed
 soltg,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_1(),positive,"x == 10, b == 0",PASS,,confirmed
 soltg,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_10(),positive,"x == 1, b == 1",PASS,,confirmed
 soltg,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_11(),positive,"x == 0, b == 1",PASS,,confirmed
@@ -266,7 +320,7 @@ soltg,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_7(),positive,"x
 soltg,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_8(),positive,"x == 3, b == 1",PASS,,confirmed
 soltg,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_9(),positive,"x == 2, b == 1",PASS,,confirmed
 soltg,loops,while_2,solcmc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
-soltg,loops,while_2,yul2chc,f(uint),test_positive_1(),positive,x == 3,PASS,,confirmed
+soltg,loops,while_2,yul2chc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
 soltg,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positive_1(),positive,"x == 9, y == 0, b == 1, c == 0",PASS,,confirmed
 soltg,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positive_10(),positive,"x == 0, y == 0, b == 1, c == 0",PASS,,confirmed
 soltg,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positive_11(),positive,"x == 0, y == 9, b == 0, c == 1",PASS,,confirmed
@@ -288,6 +342,9 @@ soltg,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positive_6()
 soltg,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positive_7(),positive,"x == 3, y == 0, b == 1, c == 0",PASS,,confirmed
 soltg,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positive_8(),positive,"x == 2, y == 0, b == 1, c == 0",PASS,,confirmed
 soltg,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positive_9(),positive,"x == 1, y == 0, b == 1, c == 0",PASS,,confirmed
+soltg,loops,while_nested_break,yul2chc,"f(uint,uint,bool,bool)",test_positive_1(),positive,"x == 0, y == 0, b == false, c == false",PASS,,confirmed
+soltg,loops,while_nested_break,yul2chc,"f(uint,uint,bool,bool)",test_positive_2(),positive,"x == 0, y == 0, b == false, c == true",PASS,,confirmed
+soltg,loops,while_nested_break,yul2chc,"f(uint,uint,bool,bool)",test_positive_3(),positive,"x == 0, y == 1, b == false, c == true",PASS,,confirmed
 soltg,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_1(),negative,"x == 0, y == 9, b == 0, c == 1",FAIL,panic: assertion failed (0x01),confirmed
 soltg,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_10(),negative,"x == 0, y == 0, b == 0, c == 1",FAIL,panic: assertion failed (0x01),confirmed
 soltg,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_11(),negative,"x == 9, y == 0, b == 1, c == 0",FAIL,panic: assertion failed (0x01),confirmed
@@ -309,14 +366,19 @@ soltg,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negativ
 soltg,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_7(),negative,"x == 0, y == 3, b == 0, c == 1",FAIL,panic: assertion failed (0x01),confirmed
 soltg,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_8(),negative,"x == 0, y == 2, b == 0, c == 1",FAIL,panic: assertion failed (0x01),confirmed
 soltg,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_9(),negative,"x == 0, y == 1, b == 0, c == 1",FAIL,panic: assertion failed (0x01),confirmed
+soltg,loops,while_nested_break_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_1(),negative,"x == 0, y == 0, b == false, c == false",FAIL,panic: assertion failed (0x01),confirmed
+soltg,loops,while_nested_break_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_2(),negative,"x == 0, y == 0, b == false, c == true",FAIL,panic: assertion failed (0x01),confirmed
+soltg,loops,while_nested_break_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_3(),negative,"x == 0, y == 1, b == false, c == true",FAIL,panic: assertion failed (0x01),confirmed
+soltg,loops,while_nested_break_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_4(),negative,"x == 0, y == 2, b == false, c == true",FAIL,panic: assertion failed (0x01),confirmed
+soltg,loops,while_nested_break_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_5(),negative,"x == 0, y == 3, b == false, c == true",FAIL,panic: assertion failed (0x01),confirmed
 soltg,loops,while_nested_continue,solcmc,"f(uint,uint,bool,bool)",test_positive_1(),positive,"x == 0, y == 0, b == 1, c == 0",PASS,,confirmed
 soltg,loops,while_nested_continue,solcmc,"f(uint,uint,bool,bool)",test_positive_2(),positive,"x == 0, y == 0, b == 0, c == 1",PASS,,confirmed
 soltg,loops,while_nested_continue,solcmc,"f(uint,uint,bool,bool)",test_positive_3(),positive,"x == 0, y == 0, b == 0, c == 0",PASS,,confirmed
-soltg,loops,while_nested_continue,yul2chc,"f(uint,uint,bool,bool)",test_positive_1(),positive,"x == 0, y == 4, b == 3, c == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 3 non e' un bool",not confirmed: value out of the type
+soltg,loops,while_nested_continue,yul2chc,"f(uint,uint,bool,bool)",test_positive_1(),positive,"x == 0, y == 0, b == true, c == false",PASS,,confirmed
 soltg,loops,while_nested_continue_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_1(),negative,"x == 0, y == 0, b == 0, c == 0",FAIL,panic: assertion failed (0x01),confirmed
 soltg,loops,while_nested_continue_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_2(),negative,"x == 0, y == 0, b == 1, c == 0",FAIL,panic: assertion failed (0x01),confirmed
 soltg,loops,while_nested_continue_fail,solcmc,"f(uint,uint,bool,bool)",test_positive_3(),positive,"x == 0, y == 0, b == 0, c == 1",PASS,,confirmed
-soltg,loops,while_nested_continue_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_1(),negative,"x == 0, y == 4, b == 3, c == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 3 non e' un bool",not confirmed: value out of the type
+soltg,loops,while_nested_continue_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_1(),negative,"x == 0, y == 0, b == true, c == false",FAIL,panic: assertion failed (0x01),confirmed
 soltg,misc,Math,solcmc,"min(uint256,uint256)",test_negative_4(),negative,"a == 0, b == 0",FAIL,panic: assertion failed (0x01),confirmed
 soltg,misc,Math,solcmc,"average(uint256,uint256)",test_negative_5(),negative,"a == 0, b == 1",FAIL,panic: assertion failed (0x01),confirmed
 soltg,misc,Math,solcmc,"max(uint256,uint256)",test_positive_1(),positive,"a == 0, b == 0",PASS,,confirmed
@@ -324,12 +386,12 @@ soltg,misc,Math,solcmc,"max(uint256,uint256)",test_positive_2(),positive,"a == 0
 soltg,misc,Math,solcmc,"min(uint256,uint256)",test_positive_3(),positive,"a == 0, b == 1",PASS,,confirmed
 soltg,misc,Math,solcmc,"average(uint256,uint256)",test_positive_6(),positive,"a == 0, b == 0",PASS,,confirmed
 soltg,misc,Math,solcmc,"ceilDiv(uint256,uint256)",test_positive_7(),positive,"a == 0, b == 0",FAIL,panic: division or modulo by zero (0x12),not confirmed: other revert
-soltg,misc,Math,yul2chc,"max(uint256,uint256)",test_positive_1(),positive,"a == 0, b == 0",PASS,,confirmed
+soltg,misc,Math,yul2chc,"max(uint256,uint256)",test_positive_1(),positive,"a == 0, b == 1",PASS,,confirmed
 soltg,misc,Math,yul2chc,"max(uint256,uint256)",test_positive_2(),positive,"a == 0, b == 0",PASS,,confirmed
 soltg,misc,bytes,solcmc,"average(uint256,uint256)",test_positive_1(),positive,"a == 0, b == 0",PASS,,confirmed
 soltg,misc,bytes,solcmc,"Caverage(uint256,uint256)",test_positive_2(),positive,"a == 0, b == 1",PASS,,confirmed
 soltg,misc,bytes,solcmc,"Caverage(uint256,uint256)",test_positive_3(),positive,"a == 0, b == 0",PASS,,confirmed
-soltg,misc,bytes,yul2chc,"Caverage(uint256,uint256)",test_positive_1(),positive,"a == 0, b == 0",PASS,,confirmed
+soltg,misc,bytes,yul2chc,"Caverage(uint256,uint256)",test_positive_1(),positive,"a == 0, b == 1",PASS,,confirmed
 soltg,misc,bytes,yul2chc,"Caverage(uint256,uint256)",test_positive_2(),positive,"a == 0, b == 0",PASS,,confirmed
 soltg,misc,constructor_3_m,solcmc,f3(),test_positive_1(),positive,x == 0,PASS,,confirmed
 soltg,misc,constructor_3_m,solcmc,f3(),test_positive_2(),positive,x == 4,PASS,,confirmed
@@ -347,7 +409,7 @@ soltg,sanity,few_calls,yul2chc,f(),test_positive_1(),positive,"a == 0, b == 0, c
 soltg,sanity,loop_if,solcmc,"loop_if(uint256,uint256)",test_positive_1(),positive,"y == 0, z == 0",PASS,,confirmed
 soltg,sanity,loop_if,solcmc,"loop_if(uint256,uint256)",test_positive_2(),positive,"y == 11, z == 0",PASS,,confirmed
 soltg,sanity,loop_if,solcmc,"loop_if(uint256,uint256)",test_positive_3(),positive,"y == 0, z == 11",PASS,,confirmed
-soltg,sanity,loop_if,yul2chc,"loop_if(uint256,uint256)",test_positive_1(),positive,"y == 11, z == 3",PASS,,confirmed
+soltg,sanity,loop_if,yul2chc,"loop_if(uint256,uint256)",test_positive_1(),positive,"y == 11, z == 0",PASS,,confirmed
 soltg,sanity,loop_if,yul2chc,"loop_if(uint256,uint256)",test_positive_2(),positive,"y == 0, z == 11",PASS,,confirmed
 soltg,sanity,loop_if,yul2chc,"loop_if(uint256,uint256)",test_positive_3(),positive,"y == 0, z == 0",PASS,,confirmed
 soltg,sanity,many_fun,solcmc,f2(uint256),test_positive_1(),positive,a == 0,PASS,,confirmed
@@ -390,10 +452,9 @@ smtchecker,control_flow,branches_assert_condition_1,yul2chc,f(uint),test_positiv
 smtchecker,control_flow,branches_assert_condition_2,solcmc,f(uint),test_positive_1(),positive,x == 11,PASS,,confirmed
 smtchecker,control_flow,branches_assert_condition_2,solcmc,f(uint),test_positive_2(),positive,x == 3,PASS,,confirmed
 smtchecker,control_flow,branches_assert_condition_2,solcmc,f(uint),test_positive_3(),positive,x == 0,PASS,,confirmed
-smtchecker,control_flow,branches_assert_condition_2,yul2chc,f(uint),test_negative_3(),negative,x == -1,FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: x: -1 fuori dal range di uint256",not confirmed: value out of the type
 smtchecker,control_flow,branches_assert_condition_2,yul2chc,f(uint),test_positive_1(),positive,x == 11,PASS,,confirmed
 smtchecker,control_flow,branches_assert_condition_2,yul2chc,f(uint),test_positive_2(),positive,x == 3,PASS,,confirmed
-smtchecker,control_flow,branches_assert_condition_2,yul2chc,f(uint),test_positive_4(),positive,x == 0,PASS,,confirmed
+smtchecker,control_flow,branches_assert_condition_2,yul2chc,f(uint),test_positive_3(),positive,x == 0,PASS,,confirmed
 smtchecker,control_flow,branches_merge_variables_1,solcmc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
 smtchecker,control_flow,branches_merge_variables_1,solcmc,f(uint),test_positive_2(),positive,x == 11,PASS,,confirmed
 smtchecker,control_flow,branches_merge_variables_1,yul2chc,f(uint),test_positive_1(),positive,x == 11,PASS,,confirmed
@@ -432,7 +493,7 @@ smtchecker,control_flow,short_circuit_or,yul2chc,g(),test_positive_1(),positive,
 smtchecker,control_flow,short_circuit_or_inside_branch,solcmc,g(bool),test_negative_1(),negative,"x == 0, a == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,control_flow,short_circuit_or_inside_branch,solcmc,g(bool),test_positive_2(),positive,"x == 0, a == 1",PASS,,confirmed
 smtchecker,control_flow,short_circuit_or_inside_branch,yul2chc,g(bool),test_negative_1(),negative,"a == false, x == 0",FAIL,panic: assertion failed (0x01),confirmed
-smtchecker,control_flow,short_circuit_or_inside_branch,yul2chc,g(bool),test_positive_2(),positive,"a == 2, x == 0",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: a: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,control_flow,short_circuit_or_inside_branch,yul2chc,g(bool),test_positive_2(),positive,"a == true, x == 0",PASS,,confirmed
 smtchecker,control_flow,short_circuit_or_need_both,solcmc,g(),test_positive_1(),positive,x == 0,PASS,,confirmed
 smtchecker,control_flow,short_circuit_or_need_both,yul2chc,g(),test_positive_1(),positive,x == 0,PASS,,confirmed
 smtchecker,control_flow,ways_to_merge_variables_1,solcmc,f(uint),test_negative_1(),negative,x == 11,FAIL,panic: assertion failed (0x01),confirmed
@@ -453,14 +514,14 @@ smtchecker,control_flow_branches_with_return,nested_if,solcmc,"test(uint256,uint
 smtchecker,control_flow_branches_with_return,nested_if,solcmc,"test(uint256,uint256)",test_positive_4(),positive,"a == 2, b == 0",PASS,,confirmed
 smtchecker,control_flow_branches_with_return,nested_if,yul2chc,"test(uint256,uint256)",test_negative_4(),negative,"a == 0, b == 2",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,control_flow_branches_with_return,nested_if,yul2chc,"test(uint256,uint256)",test_positive_1(),positive,"a == 2, b == 0",PASS,,confirmed
-smtchecker,control_flow_branches_with_return,nested_if,yul2chc,"test(uint256,uint256)",test_positive_2(),positive,"a == 0, b == 0",PASS,,confirmed
-smtchecker,control_flow_branches_with_return,nested_if,yul2chc,"test(uint256,uint256)",test_positive_3(),positive,"a == 5, b == 3",PASS,,confirmed
+smtchecker,control_flow_branches_with_return,nested_if,yul2chc,"test(uint256,uint256)",test_positive_2(),positive,"a == 3, b == 0",PASS,,confirmed
+smtchecker,control_flow_branches_with_return,nested_if,yul2chc,"test(uint256,uint256)",test_positive_3(),positive,"a == 5, b == 0",PASS,,confirmed
 smtchecker,control_flow_branches_with_return,return_in_both_branches,solcmc,test(),test_positive_1(),positive,,PASS,,confirmed
 smtchecker,control_flow_branches_with_return,return_in_both_branches,yul2chc,test(),test_positive_1(),positive,,PASS,,confirmed
 smtchecker,control_flow_branches_with_return,simple_if2,solcmc,test(uint256),test_negative_1(),negative,a == 0,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,control_flow_branches_with_return,simple_if2,solcmc,test(uint256),test_positive_2(),positive,a == 1,PASS,,confirmed
 smtchecker,control_flow_branches_with_return,simple_if2,yul2chc,test(uint256),test_negative_1(),negative,a == 0,FAIL,panic: assertion failed (0x01),confirmed
-smtchecker,control_flow_branches_with_return,simple_if2,yul2chc,test(uint256),test_positive_2(),positive,a == 2,PASS,,confirmed
+smtchecker,control_flow_branches_with_return,simple_if2,yul2chc,test(uint256),test_positive_2(),positive,a == 1,PASS,,confirmed
 smtchecker,control_flow_branches_with_return,simple_if_state_var,solcmc,check(),test_negative_1(),negative,x == 0,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,control_flow_branches_with_return,triple_nested_if,solcmc,test(),test_positive_1(),positive,"a == 0, b == 0, c == 0",PASS,,confirmed
 smtchecker,control_flow_branches_with_return,triple_nested_if,yul2chc,test(),test_positive_1(),positive,"a == 0, b == 0, c == 0",PASS,,confirmed
@@ -475,7 +536,7 @@ smtchecker,functions,function_inside_branch_modify_state_var,yul2chc,g(bool),tes
 smtchecker,functions,function_inside_branch_modify_state_var_2,solcmc,g(bool),test_positive_1(),positive,"x == 0, b == 1",PASS,,confirmed
 smtchecker,functions,function_inside_branch_modify_state_var_2,solcmc,g(bool),test_positive_2(),positive,"x == 0, b == 0",PASS,,confirmed
 smtchecker,functions,function_inside_branch_modify_state_var_2,yul2chc,g(bool),test_positive_1(),positive,"b == false, x == 0",PASS,,confirmed
-smtchecker,functions,function_inside_branch_modify_state_var_2,yul2chc,g(bool),test_positive_2(),positive,"b == 2, x == 0",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,functions,function_inside_branch_modify_state_var_2,yul2chc,g(bool),test_positive_2(),positive,"b == true, x == 0",PASS,,confirmed
 smtchecker,functions,function_inside_branch_modify_state_var_3,solcmc,g(bool),test_negative_1(),negative,"x == 0, b == 1",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,functions,function_inside_branch_modify_state_var_3,solcmc,h(bool),test_negative_3(),negative,"x == 0, b == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,functions,function_inside_branch_modify_state_var_3,solcmc,g(bool),test_positive_2(),positive,"x == 0, b == 0",PASS,,confirmed
@@ -596,6 +657,17 @@ smtchecker,loops,do_while_1_fail,solcmc,f(uint),test_positive_6(),positive,x == 
 smtchecker,loops,do_while_1_fail,solcmc,f(uint),test_positive_7(),positive,x == 4,PASS,,confirmed
 smtchecker,loops,do_while_1_fail,solcmc,f(uint),test_positive_8(),positive,x == 3,PASS,,confirmed
 smtchecker,loops,do_while_1_fail,solcmc,f(uint),test_positive_9(),positive,x == 2,PASS,,confirmed
+smtchecker,loops,do_while_1_fail,yul2chc,f(uint),test_negative_11(),negative,x == 13,FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,do_while_1_fail,yul2chc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
+smtchecker,loops,do_while_1_fail,yul2chc,f(uint),test_positive_10(),positive,x == 9,PASS,,confirmed
+smtchecker,loops,do_while_1_fail,yul2chc,f(uint),test_positive_2(),positive,x == 1,PASS,,confirmed
+smtchecker,loops,do_while_1_fail,yul2chc,f(uint),test_positive_3(),positive,x == 2,PASS,,confirmed
+smtchecker,loops,do_while_1_fail,yul2chc,f(uint),test_positive_4(),positive,x == 3,PASS,,confirmed
+smtchecker,loops,do_while_1_fail,yul2chc,f(uint),test_positive_5(),positive,x == 4,PASS,,confirmed
+smtchecker,loops,do_while_1_fail,yul2chc,f(uint),test_positive_6(),positive,x == 5,PASS,,confirmed
+smtchecker,loops,do_while_1_fail,yul2chc,f(uint),test_positive_7(),positive,x == 6,PASS,,confirmed
+smtchecker,loops,do_while_1_fail,yul2chc,f(uint),test_positive_8(),positive,x == 7,PASS,,confirmed
+smtchecker,loops,do_while_1_fail,yul2chc,f(uint),test_positive_9(),positive,x == 8,PASS,,confirmed
 smtchecker,loops,do_while_break,solcmc,f(),test_positive_1(),positive,,PASS,,confirmed
 smtchecker,loops,do_while_break_2,solcmc,f(),test_positive_1(),positive,,PASS,,confirmed
 smtchecker,loops,do_while_break_2,yul2chc,f(),test_positive_1(),positive,,PASS,,confirmed
@@ -613,6 +685,17 @@ smtchecker,loops,for_1_break,solcmc,"f(uint,bool)",test_positive_6(),positive,"x
 smtchecker,loops,for_1_break,solcmc,"f(uint,bool)",test_positive_7(),positive,"x == 3, b == 1",PASS,,confirmed
 smtchecker,loops,for_1_break,solcmc,"f(uint,bool)",test_positive_8(),positive,"x == 2, b == 1",PASS,,confirmed
 smtchecker,loops,for_1_break,solcmc,"f(uint,bool)",test_positive_9(),positive,"x == 1, b == 1",PASS,,confirmed
+smtchecker,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_1(),positive,"x == 0, b == false",PASS,,confirmed
+smtchecker,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_10(),positive,"x == 8, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_11(),positive,"x == 9, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 0, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_3(),positive,"x == 1, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_4(),positive,"x == 2, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_5(),positive,"x == 3, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_6(),positive,"x == 4, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_7(),positive,"x == 5, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_8(),positive,"x == 6, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break,yul2chc,"f(uint,bool)",test_positive_9(),positive,"x == 7, b == true",PASS,,confirmed
 smtchecker,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_negative_1(),negative,"x == 0, b == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_positive_10(),positive,"x == 2, b == 1",PASS,,confirmed
 smtchecker,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_positive_11(),positive,"x == 1, b == 1",PASS,,confirmed
@@ -626,6 +709,17 @@ smtchecker,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_positive_7(),positi
 smtchecker,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_positive_8(),positive,"x == 4, b == 1",PASS,,confirmed
 smtchecker,loops,for_1_break_fail,solcmc,"f(uint,bool)",test_positive_9(),positive,"x == 3, b == 1",PASS,,confirmed
 smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_negative_1(),negative,"x == 0, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_10(),positive,"x == 8, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_11(),positive,"x == 9, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_12(),positive,"x == 10, b == false",PASS,,confirmed
+smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 0, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_3(),positive,"x == 1, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_4(),positive,"x == 2, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_5(),positive,"x == 3, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_6(),positive,"x == 4, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_7(),positive,"x == 5, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_8(),positive,"x == 6, b == true",PASS,,confirmed
+smtchecker,loops,for_1_break_fail,yul2chc,"f(uint,bool)",test_positive_9(),positive,"x == 7, b == true",PASS,,confirmed
 smtchecker,loops,for_1_continue,solcmc,"f(uint,bool)",test_positive_1(),positive,"x == 0, b == 1",PASS,,confirmed
 smtchecker,loops,for_1_continue,solcmc,"f(uint,bool)",test_positive_10(),positive,"x == 1, b == 0",PASS,,confirmed
 smtchecker,loops,for_1_continue,solcmc,"f(uint,bool)",test_positive_11(),positive,"x == 0, b == 0",PASS,,confirmed
@@ -647,6 +741,16 @@ smtchecker,loops,for_1_continue_fail,solcmc,"f(uint,bool)",test_negative_6(),neg
 smtchecker,loops,for_1_continue_fail,solcmc,"f(uint,bool)",test_negative_7(),negative,"x == 3, b == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,for_1_continue_fail,solcmc,"f(uint,bool)",test_negative_8(),negative,"x == 2, b == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,for_1_continue_fail,solcmc,"f(uint,bool)",test_negative_9(),negative,"x == 1, b == 0",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,for_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_1(),negative,"x == 0, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,for_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_10(),negative,"x == 9, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,for_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_2(),negative,"x == 1, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,for_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_3(),negative,"x == 2, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,for_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_4(),negative,"x == 3, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,for_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_5(),negative,"x == 4, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,for_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_6(),negative,"x == 5, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,for_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_7(),negative,"x == 6, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,for_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_8(),negative,"x == 7, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,for_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_9(),negative,"x == 8, b == false",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,for_break_direct,solcmc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
 smtchecker,loops,for_loop_2,solcmc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
 smtchecker,loops,for_loop_3,solcmc,f(uint),test_positive_1(),positive,x == 10,PASS,,confirmed
@@ -678,6 +782,17 @@ smtchecker,loops,while_1_break,solcmc,"f(uint,bool)",test_positive_6(),positive,
 smtchecker,loops,while_1_break,solcmc,"f(uint,bool)",test_positive_7(),positive,"x == 3, b == 1",PASS,,confirmed
 smtchecker,loops,while_1_break,solcmc,"f(uint,bool)",test_positive_8(),positive,"x == 2, b == 1",PASS,,confirmed
 smtchecker,loops,while_1_break,solcmc,"f(uint,bool)",test_positive_9(),positive,"x == 1, b == 1",PASS,,confirmed
+smtchecker,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_1(),positive,"x == 0, b == false",PASS,,confirmed
+smtchecker,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_10(),positive,"x == 8, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_11(),positive,"x == 9, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 0, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_3(),positive,"x == 1, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_4(),positive,"x == 2, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_5(),positive,"x == 3, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_6(),positive,"x == 4, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_7(),positive,"x == 5, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_8(),positive,"x == 6, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break,yul2chc,"f(uint,bool)",test_positive_9(),positive,"x == 7, b == true",PASS,,confirmed
 smtchecker,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_negative_1(),negative,"x == 0, b == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_10(),positive,"x == 1, b == 1",PASS,,confirmed
 smtchecker,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_11(),positive,"x == 0, b == 1",PASS,,confirmed
@@ -689,6 +804,17 @@ smtchecker,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_6(),posi
 smtchecker,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_7(),positive,"x == 4, b == 1",PASS,,confirmed
 smtchecker,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_8(),positive,"x == 3, b == 1",PASS,,confirmed
 smtchecker,loops,while_1_break_fail,solcmc,"f(uint,bool)",test_positive_9(),positive,"x == 2, b == 1",PASS,,confirmed
+smtchecker,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_negative_1(),negative,"x == 0, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_10(),positive,"x == 8, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_11(),positive,"x == 9, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 0, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_3(),positive,"x == 1, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_4(),positive,"x == 2, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_5(),positive,"x == 3, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_6(),positive,"x == 4, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_7(),positive,"x == 5, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_8(),positive,"x == 6, b == true",PASS,,confirmed
+smtchecker,loops,while_1_break_fail,yul2chc,"f(uint,bool)",test_positive_9(),positive,"x == 7, b == true",PASS,,confirmed
 smtchecker,loops,while_1_continue,solcmc,"f(uint,bool)",test_positive_1(),positive,"x == 0, b == 1",PASS,,confirmed
 smtchecker,loops,while_1_continue,solcmc,"f(uint,bool)",test_positive_10(),positive,"x == 1, b == 0",PASS,,confirmed
 smtchecker,loops,while_1_continue,solcmc,"f(uint,bool)",test_positive_11(),positive,"x == 0, b == 0",PASS,,confirmed
@@ -704,8 +830,8 @@ smtchecker,loops,while_1_continue_fail,solcmc,"f(uint,bool)",test_negative_1(),n
 smtchecker,loops,while_1_continue_fail,solcmc,"f(uint,bool)",test_negative_2(),negative,"x == 0, b == 1",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,while_1_continue_fail,solcmc,"f(uint,bool)",test_positive_3(),positive,"x == 17, b == 0",PASS,,confirmed
 smtchecker,loops,while_1_continue_fail,solcmc,"f(uint,bool)",test_positive_4(),positive,"x == 0, b == 0",PASS,,confirmed
-smtchecker,loops,while_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_1(),negative,"x == 10, b == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 2 non e' un bool",not confirmed: value out of the type
-smtchecker,loops,while_1_continue_fail,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 17, b == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,loops,while_1_continue_fail,yul2chc,"f(uint,bool)",test_negative_1(),negative,"x == 10, b == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,while_1_continue_fail,yul2chc,"f(uint,bool)",test_positive_2(),positive,"x == 17, b == false",PASS,,confirmed
 smtchecker,loops,while_1_fail,solcmc,f(uint),test_negative_1(),negative,x == 14,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,while_1_fail,solcmc,f(uint),test_positive_10(),positive,x == 2,PASS,,confirmed
 smtchecker,loops,while_1_fail,solcmc,f(uint),test_positive_11(),positive,x == 1,PASS,,confirmed
@@ -718,6 +844,18 @@ smtchecker,loops,while_1_fail,solcmc,f(uint),test_positive_6(),positive,x == 6,P
 smtchecker,loops,while_1_fail,solcmc,f(uint),test_positive_7(),positive,x == 5,PASS,,confirmed
 smtchecker,loops,while_1_fail,solcmc,f(uint),test_positive_8(),positive,x == 4,PASS,,confirmed
 smtchecker,loops,while_1_fail,solcmc,f(uint),test_positive_9(),positive,x == 3,PASS,,confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_negative_12(),negative,x == 14,FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_positive_10(),positive,x == 9,PASS,,confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_positive_11(),positive,x == 10,PASS,,confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_positive_2(),positive,x == 1,PASS,,confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_positive_3(),positive,x == 2,PASS,,confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_positive_4(),positive,x == 3,PASS,,confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_positive_5(),positive,x == 4,PASS,,confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_positive_6(),positive,x == 5,PASS,,confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_positive_7(),positive,x == 6,PASS,,confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_positive_8(),positive,x == 7,PASS,,confirmed
+smtchecker,loops,while_1_fail,yul2chc,f(uint),test_positive_9(),positive,x == 8,PASS,,confirmed
 smtchecker,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_1(),positive,"x == 10, b == 0",PASS,,confirmed
 smtchecker,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_10(),positive,"x == 1, b == 1",PASS,,confirmed
 smtchecker,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_11(),positive,"x == 0, b == 1",PASS,,confirmed
@@ -730,10 +868,10 @@ smtchecker,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_7(),positi
 smtchecker,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_8(),positive,"x == 3, b == 1",PASS,,confirmed
 smtchecker,loops,while_1_infinite,solcmc,"f(uint,bool)",test_positive_9(),positive,"x == 2, b == 1",PASS,,confirmed
 smtchecker,loops,while_2,solcmc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
-smtchecker,loops,while_2,yul2chc,f(uint),test_positive_1(),positive,x == 3,PASS,,confirmed
+smtchecker,loops,while_2,yul2chc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
 smtchecker,loops,while_2_break,solcmc,f(),test_positive_1(),positive,,PASS,,confirmed
 smtchecker,loops,while_break_direct,solcmc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
-smtchecker,loops,while_break_direct,yul2chc,f(uint),test_positive_1(),positive,x == 2,PASS,,confirmed
+smtchecker,loops,while_break_direct,yul2chc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
 smtchecker,loops,while_loop_simple_2,solcmc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
 smtchecker,loops,while_loop_simple_4,solcmc,f(uint),test_positive_1(),positive,x == 3,PASS,,confirmed
 smtchecker,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positive_1(),positive,"x == 9, y == 0, b == 1, c == 0",PASS,,confirmed
@@ -757,6 +895,8 @@ smtchecker,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positiv
 smtchecker,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positive_7(),positive,"x == 3, y == 0, b == 1, c == 0",PASS,,confirmed
 smtchecker,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positive_8(),positive,"x == 2, y == 0, b == 1, c == 0",PASS,,confirmed
 smtchecker,loops,while_nested_break,solcmc,"f(uint,uint,bool,bool)",test_positive_9(),positive,"x == 1, y == 0, b == 1, c == 0",PASS,,confirmed
+smtchecker,loops,while_nested_break,yul2chc,"f(uint,uint,bool,bool)",test_positive_1(),positive,"x == 0, y == 0, b == false, c == false",PASS,,confirmed
+smtchecker,loops,while_nested_break,yul2chc,"f(uint,uint,bool,bool)",test_positive_2(),positive,"x == 0, y == 0, b == false, c == true",PASS,,confirmed
 smtchecker,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_1(),negative,"x == 0, y == 9, b == 0, c == 1",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_10(),negative,"x == 0, y == 0, b == 0, c == 1",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_11(),negative,"x == 9, y == 0, b == 1, c == 0",FAIL,panic: assertion failed (0x01),confirmed
@@ -778,14 +918,19 @@ smtchecker,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_ne
 smtchecker,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_7(),negative,"x == 0, y == 3, b == 0, c == 1",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_8(),negative,"x == 0, y == 2, b == 0, c == 1",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,while_nested_break_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_9(),negative,"x == 0, y == 1, b == 0, c == 1",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,while_nested_break_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_1(),negative,"x == 0, y == 0, b == false, c == false",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,while_nested_break_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_2(),negative,"x == 0, y == 0, b == false, c == true",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,while_nested_break_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_3(),negative,"x == 0, y == 1, b == false, c == true",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,while_nested_break_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_4(),negative,"x == 0, y == 2, b == false, c == true",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,loops,while_nested_break_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_5(),negative,"x == 0, y == 3, b == false, c == true",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,while_nested_continue,solcmc,"f(uint,uint,bool,bool)",test_positive_1(),positive,"x == 0, y == 0, b == 1, c == 0",PASS,,confirmed
 smtchecker,loops,while_nested_continue,solcmc,"f(uint,uint,bool,bool)",test_positive_2(),positive,"x == 0, y == 0, b == 0, c == 1",PASS,,confirmed
 smtchecker,loops,while_nested_continue,solcmc,"f(uint,uint,bool,bool)",test_positive_3(),positive,"x == 0, y == 0, b == 0, c == 0",PASS,,confirmed
-smtchecker,loops,while_nested_continue,yul2chc,"f(uint,uint,bool,bool)",test_positive_1(),positive,"x == 0, y == 4, b == 3, c == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 3 non e' un bool",not confirmed: value out of the type
+smtchecker,loops,while_nested_continue,yul2chc,"f(uint,uint,bool,bool)",test_positive_1(),positive,"x == 0, y == 0, b == true, c == false",PASS,,confirmed
 smtchecker,loops,while_nested_continue_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_1(),negative,"x == 0, y == 0, b == 0, c == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,while_nested_continue_fail,solcmc,"f(uint,uint,bool,bool)",test_negative_2(),negative,"x == 0, y == 0, b == 1, c == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,loops,while_nested_continue_fail,solcmc,"f(uint,uint,bool,bool)",test_positive_3(),positive,"x == 0, y == 0, b == 0, c == 1",PASS,,confirmed
-smtchecker,loops,while_nested_continue_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_1(),negative,"x == 0, y == 4, b == 3, c == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 3 non e' un bool",not confirmed: value out of the type
+smtchecker,loops,while_nested_continue_fail,yul2chc,"f(uint,uint,bool,bool)",test_negative_1(),negative,"x == 0, y == 0, b == true, c == false",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,math,addmulmod,solcmc,"test_addmod(uint,uint)",test_positive_1(),positive,"x == 0, y == 0",PASS,,confirmed
 smtchecker,natspec,abstract_free_function_1,solcmc,f(uint),test_negative_1(),negative,x == 0,PASS,,not confirmed: no assertion fails
 smtchecker,natspec,abstract_free_function_1,solcmc,f(uint),test_positive_2(),positive,x == 0,PASS,,confirmed
@@ -793,13 +938,12 @@ smtchecker,natspec,abstract_free_function_1,yul2chc,f(uint),test_positive_1(),po
 smtchecker,natspec,safe_assert_false_positive,solcmc,g(uint),test_negative_1(),negative,"x == 0, y == 0, _x == 0",PASS,,not confirmed: no assertion fails
 smtchecker,natspec,safe_assert_false_positive,solcmc,g(uint),test_negative_2(),negative,"x == 0, y == 0, _x == 1",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,natspec,safe_assert_false_positive,solcmc,g(uint),test_positive_3(),positive,"x == 0, y == 0, _x == 0",PASS,,confirmed
-smtchecker,natspec,safe_assert_false_positive,yul2chc,g(uint),test_negative_2(),negative,"_x == 2, x == 0, y == 0",FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,natspec,safe_assert_false_positive,yul2chc,g(uint),test_negative_2(),negative,"_x == 1, x == 0, y == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,natspec,safe_assert_false_positive,yul2chc,g(uint),test_positive_1(),positive,"_x == 0, x == 0, y == 0",PASS,,confirmed
 smtchecker,natspec,unsafe_assert_remains_unsafe,solcmc,g(uint),test_negative_1(),negative,"x == 0, y == 0, _x == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,natspec,unsafe_assert_remains_unsafe,solcmc,g(uint),test_negative_2(),negative,"x == 0, y == 0, _x == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,natspec,unsafe_assert_remains_unsafe,solcmc,g(uint),test_positive_3(),positive,"x == 0, y == 0, _x == 1",PASS,,confirmed
 smtchecker,natspec,unsafe_assert_remains_unsafe,yul2chc,g(uint),test_negative_2(),negative,"_x == 0, x == 0, y == 0",FAIL,panic: assertion failed (0x01),confirmed
-smtchecker,natspec,unsafe_assert_remains_unsafe,yul2chc,g(uint),test_negative_3(),negative,"_x == -1, x == 0, y == 0",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: _x: -1 fuori dal range di uint256",not confirmed: value out of the type
 smtchecker,natspec,unsafe_assert_remains_unsafe,yul2chc,g(uint),test_positive_1(),positive,"_x == 1, x == 0, y == 0",PASS,,confirmed
 smtchecker,operators,bitwise_and_rational,solcmc,f(),test_negative_1(),negative,,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,operators,bitwise_and_rational,yul2chc,f(),test_negative_1(),negative,,FAIL,panic: assertion failed (0x01),confirmed
@@ -836,14 +980,14 @@ smtchecker,operators,compound_mul,solcmc,f(uint),test_negative_1(),negative,x ==
 smtchecker,operators,compound_mul,yul2chc,f(uint),test_negative_1(),negative,x == 0,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,operators,compound_sub,solcmc,f(uint),test_negative_1(),negative,x == 99,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,operators,compound_sub,solcmc,f(uint),test_positive_2(),positive,x == 89,PASS,,confirmed
-smtchecker,operators,compound_sub,yul2chc,f(uint),test_negative_2(),negative,x == 99,FAIL,panic: assertion failed (0x01),confirmed
-smtchecker,operators,compound_sub,yul2chc,f(uint),test_positive_1(),positive,x == 89,PASS,,confirmed
+smtchecker,operators,compound_sub,yul2chc,f(uint),test_negative_2(),negative,x == 90,FAIL,panic: assertion failed (0x01),confirmed
+smtchecker,operators,compound_sub,yul2chc,f(uint),test_positive_1(),positive,x == 0,PASS,,confirmed
 smtchecker,operators,conditional_assignment_1,solcmc,f(bool),test_negative_1(),negative,b == 1,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,operators,conditional_assignment_1,solcmc,f(bool),test_positive_2(),positive,b == 0,PASS,,confirmed
-smtchecker,operators,conditional_assignment_1,yul2chc,f(bool),test_negative_2(),negative,b == 3,FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 3 non e' un bool",not confirmed: value out of the type
+smtchecker,operators,conditional_assignment_1,yul2chc,f(bool),test_negative_2(),negative,b == true,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,operators,conditional_assignment_1,yul2chc,f(bool),test_positive_1(),positive,b == false,PASS,,confirmed
 smtchecker,operators,conditional_assignment_always_true,solcmc,f(bool),test_negative_1(),negative,b == 1,FAIL,panic: assertion failed (0x01),confirmed
-smtchecker,operators,conditional_assignment_always_true,yul2chc,f(bool),test_negative_1(),negative,b == 2,FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,operators,conditional_assignment_always_true,yul2chc,f(bool),test_negative_1(),negative,b == true,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,operators,conditional_assignment_function_1,solcmc,g(uint),test_negative_1(),negative,a == 6,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,operators,conditional_assignment_function_1,solcmc,g(uint),test_negative_2(),negative,a == 0,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,operators,conditional_assignment_function_1,yul2chc,g(uint),test_negative_1(),negative,a == 6,FAIL,panic: assertion failed (0x01),confirmed
@@ -851,15 +995,15 @@ smtchecker,operators,conditional_assignment_function_1,yul2chc,g(uint),test_nega
 smtchecker,operators,conditional_assignment_nested_always_true,solcmc,"f(bool,bool)",test_positive_1(),positive,"b1 == 1, b2 == 1",PASS,,confirmed
 smtchecker,operators,conditional_assignment_nested_always_true,solcmc,"f(bool,bool)",test_positive_2(),positive,"b1 == 1, b2 == 0",PASS,,confirmed
 smtchecker,operators,conditional_assignment_nested_always_true,solcmc,"f(bool,bool)",test_positive_3(),positive,"b1 == 0, b2 == 1",PASS,,confirmed
-smtchecker,operators,conditional_assignment_nested_always_true,yul2chc,"f(bool,bool)",test_positive_1(),positive,"b1 == false, b2 == 3",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b2: 3 non e' un bool",not confirmed: value out of the type
-smtchecker,operators,conditional_assignment_nested_always_true,yul2chc,"f(bool,bool)",test_positive_2(),positive,"b1 == 4, b2 == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b1: 4 non e' un bool",not confirmed: value out of the type
+smtchecker,operators,conditional_assignment_nested_always_true,yul2chc,"f(bool,bool)",test_positive_1(),positive,"b1 == false, b2 == true",PASS,,confirmed
+smtchecker,operators,conditional_assignment_nested_always_true,yul2chc,"f(bool,bool)",test_positive_2(),positive,"b1 == true, b2 == false",PASS,,confirmed
 smtchecker,operators,conditional_assignment_nested_unsafe,solcmc,"f(bool,bool)",test_negative_1(),negative,"b1 == 0, b2 == 0",FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,operators,conditional_assignment_nested_unsafe,solcmc,"f(bool,bool)",test_positive_2(),positive,"b1 == 1, b2 == 1",PASS,,confirmed
 smtchecker,operators,conditional_assignment_nested_unsafe,solcmc,"f(bool,bool)",test_positive_3(),positive,"b1 == 1, b2 == 0",PASS,,confirmed
 smtchecker,operators,conditional_assignment_nested_unsafe,solcmc,"f(bool,bool)",test_positive_4(),positive,"b1 == 0, b2 == 1",PASS,,confirmed
 smtchecker,operators,conditional_assignment_nested_unsafe,yul2chc,"f(bool,bool)",test_negative_1(),negative,"b1 == false, b2 == false",FAIL,panic: assertion failed (0x01),confirmed
-smtchecker,operators,conditional_assignment_nested_unsafe,yul2chc,"f(bool,bool)",test_positive_2(),positive,"b1 == false, b2 == 3",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b2: 3 non e' un bool",not confirmed: value out of the type
-smtchecker,operators,conditional_assignment_nested_unsafe,yul2chc,"f(bool,bool)",test_positive_3(),positive,"b1 == 4, b2 == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b1: 4 non e' un bool",not confirmed: value out of the type
+smtchecker,operators,conditional_assignment_nested_unsafe,yul2chc,"f(bool,bool)",test_positive_2(),positive,"b1 == false, b2 == true",PASS,,confirmed
+smtchecker,operators,conditional_assignment_nested_unsafe,yul2chc,"f(bool,bool)",test_positive_3(),positive,"b1 == true, b2 == false",PASS,,confirmed
 smtchecker,operators,constant_propagation_2,solcmc,f(),test_positive_1(),positive,"x == 7, y == 3, z == 2",PASS,,confirmed
 smtchecker,operators,constant_propagation_2,yul2chc,f(),test_positive_1(),positive,,PASS,,confirmed
 smtchecker,operators,division_truncates_correctly_1,solcmc,"f(uint,uint)",test_positive_1(),positive,"x == 0, y == 0",PASS,,confirmed
@@ -875,7 +1019,7 @@ smtchecker,operators,ternary_operator_nested_4,yul2chc,f(uint),test_positive_1()
 smtchecker,operators,ternary_operator_nested_4,yul2chc,f(uint),test_positive_2(),positive,"x == 1, s == 1",PASS,,confirmed
 smtchecker,operators,unary_operators_tuple_3,solcmc,f(bool),test_negative_1(),negative,b == 1,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,operators,unary_operators_tuple_3,solcmc,f(bool),test_positive_2(),positive,b == 0,PASS,,confirmed
-smtchecker,operators,unary_operators_tuple_3,yul2chc,f(bool),test_negative_2(),negative,b == 2,FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: b: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,operators,unary_operators_tuple_3,yul2chc,f(bool),test_negative_2(),negative,b == true,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,operators,unary_operators_tuple_3,yul2chc,f(bool),test_positive_1(),positive,b == false,PASS,,confirmed
 smtchecker,special,blobhash_beyond_limit,solcmc,f(uint),test_positive_1(),positive,index == 9,PASS,,confirmed
 smtchecker,special,ether_units,solcmc,f(),test_negative_1(),negative,,FAIL,panic: assertion failed (0x01),confirmed
@@ -886,32 +1030,32 @@ smtchecker,types,bool_int_mixed_1,yul2chc,f(bool),test_positive_1(),positive,x =
 smtchecker,types,bool_int_mixed_1,yul2chc,f(bool),test_positive_2(),positive,x == true,PASS,,confirmed
 smtchecker,types,bool_int_mixed_2,solcmc,"f(bool,uint)",test_positive_1(),positive,"x == 0, a == 0",PASS,,confirmed
 smtchecker,types,bool_int_mixed_2,solcmc,"f(bool,uint)",test_positive_2(),positive,"x == 1, a == 1",PASS,,confirmed
-smtchecker,types,bool_int_mixed_2,yul2chc,"f(bool,uint)",test_positive_1(),positive,"x == false, a == 2",PASS,,confirmed
-smtchecker,types,bool_int_mixed_2,yul2chc,"f(bool,uint)",test_positive_2(),positive,"x == 2, a == 1",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: x: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,types,bool_int_mixed_2,yul2chc,"f(bool,uint)",test_positive_1(),positive,"x == false, a == 0",PASS,,confirmed
+smtchecker,types,bool_int_mixed_2,yul2chc,"f(bool,uint)",test_positive_2(),positive,"x == true, a == 1",PASS,,confirmed
 smtchecker,types,bool_int_mixed_3,solcmc,"f(bool,bool)",test_positive_1(),positive,"x == 0, y == 0",PASS,,confirmed
 smtchecker,types,bool_int_mixed_3,solcmc,"f(bool,bool)",test_positive_2(),positive,"x == 1, y == 1",PASS,,confirmed
 smtchecker,types,bool_int_mixed_3,solcmc,"f(bool,bool)",test_positive_3(),positive,"x == 1, y == 0",PASS,,confirmed
 smtchecker,types,bool_int_mixed_3,solcmc,"f(bool,bool)",test_positive_4(),positive,"x == 0, y == 1",PASS,,confirmed
 smtchecker,types,bool_int_mixed_3,yul2chc,"f(bool,bool)",test_positive_1(),positive,"x == false, y == false",PASS,,confirmed
-smtchecker,types,bool_int_mixed_3,yul2chc,"f(bool,bool)",test_positive_2(),positive,"x == false, y == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: y: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,types,bool_int_mixed_3,yul2chc,"f(bool,bool)",test_positive_2(),positive,"x == false, y == true",PASS,,confirmed
 smtchecker,types,bool_int_mixed_3,yul2chc,"f(bool,bool)",test_positive_3(),positive,"x == true, y == false",PASS,,confirmed
-smtchecker,types,bool_int_mixed_3,yul2chc,"f(bool,bool)",test_positive_4(),positive,"x == true, y == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: y: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,types,bool_int_mixed_3,yul2chc,"f(bool,bool)",test_positive_4(),positive,"x == true, y == true",PASS,,confirmed
 smtchecker,types,bool_simple_3,solcmc,"f(bool,bool)",test_positive_1(),positive,"x == 0, y == 1",PASS,,confirmed
 smtchecker,types,bool_simple_3,solcmc,"f(bool,bool)",test_positive_2(),positive,"x == 0, y == 0",PASS,,confirmed
 smtchecker,types,bool_simple_3,solcmc,"f(bool,bool)",test_positive_3(),positive,"x == 1, y == 0",PASS,,confirmed
 smtchecker,types,bool_simple_3,solcmc,"f(bool,bool)",test_positive_4(),positive,"x == 1, y == 1",PASS,,confirmed
-smtchecker,types,bool_simple_3,yul2chc,"f(bool,bool)",test_positive_1(),positive,"x == false, y == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: y: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,types,bool_simple_3,yul2chc,"f(bool,bool)",test_positive_1(),positive,"x == false, y == false",PASS,,confirmed
 smtchecker,types,bool_simple_3,yul2chc,"f(bool,bool)",test_positive_2(),positive,"x == true, y == false",PASS,,confirmed
-smtchecker,types,bool_simple_3,yul2chc,"f(bool,bool)",test_positive_3(),positive,"x == true, y == 2",FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: y: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,types,bool_simple_3,yul2chc,"f(bool,bool)",test_positive_3(),positive,"x == true, y == true",PASS,,confirmed
 smtchecker,types,bool_simple_4,solcmc,f(bool),test_positive_1(),positive,x == 1,PASS,,confirmed
 smtchecker,types,bool_simple_4,solcmc,f(bool),test_positive_2(),positive,x == 0,PASS,,confirmed
 smtchecker,types,bool_simple_4,yul2chc,f(bool),test_positive_1(),positive,x == false,PASS,,confirmed
-smtchecker,types,bool_simple_4,yul2chc,f(bool),test_positive_2(),positive,x == 2,FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: x: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,types,bool_simple_4,yul2chc,f(bool),test_positive_2(),positive,x == true,PASS,,confirmed
 smtchecker,types,bool_simple_5,solcmc,f(bool),test_positive_1(),positive,x == 0,PASS,,confirmed
 smtchecker,types,bool_simple_5,yul2chc,f(bool),test_positive_1(),positive,x == false,PASS,,confirmed
-smtchecker,types,bool_simple_5,yul2chc,f(bool),test_positive_2(),positive,x == 2,FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: x: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,types,bool_simple_5,yul2chc,f(bool),test_positive_2(),positive,x == true,PASS,,confirmed
 smtchecker,types,bool_simple_6,solcmc,f(bool),test_positive_1(),positive,x == 1,PASS,,confirmed
-smtchecker,types,bool_simple_6,yul2chc,f(bool),test_positive_1(),positive,x == 2,FAIL,"revert: valore fuori dominio, la chiamata non si puo' scrivere: x: 2 non e' un bool",not confirmed: value out of the type
+smtchecker,types,bool_simple_6,yul2chc,f(bool),test_positive_1(),positive,x == true,PASS,,confirmed
 smtchecker,types,rational_large_1,solcmc,f(),test_negative_1(),negative,,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,types,rational_large_1,yul2chc,f(),test_negative_1(),negative,,FAIL,panic: assertion failed (0x01),confirmed
 smtchecker,types,storage_value_vars_4,solcmc,f(),test_negative_1(),negative,c == 0,FAIL,panic: assertion failed (0x01),confirmed

@@ -15,15 +15,19 @@
             "x == 0"
           ],
           "constraints_z3": [
+            "0 <= x",
             "x <= 3"
           ],
           "constraints_clpq": [
+            "x>=0",
             "x<4"
           ],
           "constraints_z3_start": [
+            "0 <= x",
             "x <= 3"
           ],
           "constraints_clpq_start": [
+            "x>=0",
             "x<4"
           ]
         },
@@ -34,20 +38,20 @@
             "x == 4"
           ],
           "constraints_z3": [
-            "x <= 99",
-            "x >= 4"
+            "x >= 4",
+            "x <= 99"
           ],
           "constraints_clpq": [
-            "x>=4",
-            "x<100"
+            "x<100",
+            "x>=4"
           ],
           "constraints_z3_start": [
-            "x <= 99",
-            "x >= 4"
+            "x >= 4",
+            "x <= 99"
           ],
           "constraints_clpq_start": [
-            "x>=4",
-            "x<100"
+            "x<100",
+            "x>=4"
           ]
         }
       ]

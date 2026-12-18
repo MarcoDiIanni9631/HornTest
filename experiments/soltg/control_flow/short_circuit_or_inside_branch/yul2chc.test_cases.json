@@ -18,8 +18,8 @@
             "x == 0"
           ],
           "constraints_z3": [
-            "a == 0",
-            "x == 102"
+            "x == 102",
+            "a == 0"
           ],
           "constraints_clpq": [
             "a=0",
@@ -38,24 +38,32 @@
           "id": 2,
           "kind": "positive",
           "concrete_values": [
-            "a == 2",
+            "a == true",
             "x == 0"
           ],
           "constraints_z3": [
-            "a != 0",
-            "x == 1"
+            "0 <= a",
+            "1 >= a",
+            "x == 1",
+            "a != 0"
           ],
           "constraints_clpq": [
             "x=1",
-            "a!=0"
+            "a!=0",
+            "a>=0",
+            "a=<1"
           ],
           "constraints_z3_start": [
+            "0 <= a",
+            "1 >= a",
             "x == 0",
             "a != 0"
           ],
           "constraints_clpq_start": [
             "x=0",
-            "a!=0"
+            "a!=0",
+            "a>=0",
+            "a=<1"
           ]
         }
       ]

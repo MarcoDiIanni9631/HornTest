@@ -14,19 +14,27 @@
           "kind": "positive",
           "concrete_values": [
             "x == false",
-            "y == 2"
+            "y == false"
           ],
           "constraints_z3": [
-            "x == 0"
+            "x == 0",
+            "0 <= y",
+            "1 >= y"
           ],
           "constraints_clpq": [
-            "x=0"
+            "x=0",
+            "y>=0",
+            "y=<1"
           ],
           "constraints_z3_start": [
-            "x == 0"
+            "x == 0",
+            "0 <= y",
+            "1 >= y"
           ],
           "constraints_clpq_start": [
-            "x=0"
+            "x=0",
+            "y>=0",
+            "y=<1"
           ]
         },
         {
@@ -58,23 +66,31 @@
           "kind": "positive",
           "concrete_values": [
             "x == true",
-            "y == 2"
+            "y == true"
           ],
           "constraints_z3": [
             "x == 1",
+            "0 <= y",
+            "1 >= y",
             "y != 0"
           ],
           "constraints_clpq": [
             "x=1",
-            "y!=0"
+            "y!=0",
+            "y>=0",
+            "y=<1"
           ],
           "constraints_z3_start": [
             "x == 1",
+            "0 <= y",
+            "1 >= y",
             "y != 0"
           ],
           "constraints_clpq_start": [
             "x=1",
-            "y!=0"
+            "y!=0",
+            "y>=0",
+            "y=<1"
           ]
         }
       ]

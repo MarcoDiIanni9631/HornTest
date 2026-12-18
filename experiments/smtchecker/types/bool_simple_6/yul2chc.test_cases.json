@@ -12,19 +12,27 @@
           "id": 1,
           "kind": "positive",
           "concrete_values": [
-            "x == 2"
+            "x == true"
           ],
           "constraints_z3": [
+            "0 <= x",
+            "1 >= x",
             "x != 0"
           ],
           "constraints_clpq": [
-            "x!=0"
+            "x!=0",
+            "x>=0",
+            "x=<1"
           ],
           "constraints_z3_start": [
+            "0 <= x",
+            "1 >= x",
             "x != 0"
           ],
           "constraints_clpq_start": [
-            "x!=0"
+            "x!=0",
+            "x>=0",
+            "x=<1"
           ]
         }
       ]

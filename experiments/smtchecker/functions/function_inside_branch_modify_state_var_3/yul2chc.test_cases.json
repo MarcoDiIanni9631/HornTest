@@ -26,8 +26,8 @@
             "x=0"
           ],
           "constraints_z3_start": [
-            "x == 0",
-            "b == 0"
+            "b == 0",
+            "x == 0"
           ],
           "constraints_clpq_start": [
             "b=0",
@@ -50,8 +50,8 @@
             "x=1"
           ],
           "constraints_z3_start": [
-            "x == 0",
-            "b == 1"
+            "b == 1",
+            "x == 0"
           ],
           "constraints_clpq_start": [
             "b=1",
