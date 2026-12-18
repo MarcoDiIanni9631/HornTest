@@ -11,8 +11,8 @@ This step adds the range of each parameter (bool, uintN, intN, address) to
 the constraints of every `incorrect` clause, as the decoder would reject any
 other value. The parameter variables are found as in zmiout_parse.py
 (find_param_letters): a conjunct M=N where N occurs nowhere else in the
-clause; they appear in reverse declaration order. If their number is not
-the number of parameters, the clause is left as it is.
+clause; the parameters are the first ones, in reverse declaration order. If
+there are fewer than the parameters, the clause is left as it is.
 Needs <contract>.sol and <contract>.aux.pl in the same folder.
 """
 import os, re, sys
@@ -67,7 +67,9 @@ def main():
 
     def fix(m):
         nonlocal done, skipped
-        letters = param_letters(m.group(1), m.group(0))[::-1]
+        # the parameters come first; a later M=N of the same form is an
+        # equality of the body
+        letters = param_letters(m.group(1), m.group(0))[:len(args)][::-1]
         if len(letters) != len(args):
             skipped += 1
             return m.group(0)
