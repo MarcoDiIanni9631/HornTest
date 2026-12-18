@@ -2,13 +2,18 @@
 # SolCMC route on one contract:
 #   solc (CHC query) -> solcmc_assume_asserts.py -> smt2map -> smt2pl_to_constr.pl --single-tx
 #   -> interpreter (target ff) -> solcmc_zmiout2json.py
-# Usage: solcmc_route.sh FILE.sol [interpreter options, e.g. --timeout 600 --maxdepth 100]
+# Usage: solcmc_route.sh FILE.sol [--highlight] [interpreter options, e.g. --timeout 600 --maxdepth 100]
+# --highlight: also build the CHC graph with ChcViz and one highlighted page per test
+#   (dot_dias/*_test*_highlighted.html and an index), as sol2analysis.sh --highlight does for yul2chc.
 # Results in solcmc/NAME/ next to FILE.sol (solcmc_zmiout2json.py wants the folder
 # named like the contract): NAME.chc.pl, the .zmiout and NAME.test_cases.json.
 set -u
 R=$(cd "$(dirname "$0")/.." && pwd)
 VERIMAP=${VERIMAP:-$(cd "$R/../verimap" && pwd)}
 FILE=$(readlink -f "$1"); shift
+HIGHLIGHT=0; args=()
+for a in "$@"; do [ "$a" = --highlight ] && HIGHLIGHT=1 || args+=("$a"); done
+set -- "${args[@]+"${args[@]}"}"
 n=$(basename "$FILE" .sol); d=$(dirname "$FILE")/solcmc/$n
 mkdir -p "$d"; cp "$FILE" "$d/$n.sol"
 echo "SolCMC route on $FILE, results in $d"
@@ -53,3 +58,13 @@ z="$d/$n.chc.pl.$tags.zmiout"
 cat $zs > "$z"
 timeout 600 python3 "$R/script/solcmc_zmiout2json.py" "$d" > "$d/json.log" 2>&1
 echo "Pipeline complete: $(basename "$z" | sed 's/.*chc.pl.//' | cut -d. -f1-2), $(grep -c 'TEST #' "$z") test, json in $d/$n.test_cases.json"
+if [ "$HIGHLIGHT" = 1 ]; then
+  if grep -q "TEST #" "$z"; then
+    bash "$R/script/step9_highlight.sh" --all-tests "$d/$n.chc.pl" "$z" > "$d/highlight.log" 2>&1 \
+      && echo "Graph and highlighted pages: $d/dot_dias/${n}_alltests_index.html" \
+      || echo "highlight failed (see $d/highlight.log)"
+  else
+    bash "$R/script/step7_graph.sh" "$d/$n.chc.pl" > "$d/highlight.log" 2>&1
+    echo "No test to highlight; graph only: $d/dot_dias/"
+  fi
+fi

@@ -1,5 +1,6 @@
 #!/bin/bash
-# step9_highlight.sh [--svg-only|--all-tests] <contract.t.pl> [zmiout] [zmiout2]
+# step9_highlight.sh [--svg-only|--all-tests] <contract.t.pl|contract.chc.pl> [zmiout] [zmiout2]
+# Works with the CHCs of both routes: NAME.t.pl (yul2chc) and NAME.chc.pl (SolCMC).
 # Evidenzia sul grafo CHC (prodotto da step7_graph.sh) il/i percorso/i di
 # derivazione trovati nel .zmiout. Con un solo zmiout, se contiene sia un
 # test "negative" (violazione) che uno "positive" (testVerimapGood) li
@@ -35,10 +36,15 @@ DOT2HTML_PY="$SCRIPT_DIR/dot2html.py"
 [ -f "$1" ] || { echo "❌ file not found: $1 (wrong machine? this path must be reachable from wherever you're running this script)"; exit 1; }
 
 TPL="$(readlink -f "$1")"
-BASE="$(basename "$TPL" .t.pl)"
 DIR="$(dirname "$TPL")"
+STEM="$(basename "$TPL" .pl)"          # NAME.t (yul2chc) or NAME.chc (SolCMC)
+BASE="${STEM%.*}"
+case "$STEM" in
+    *.chc) ZPAT="$DIR/${STEM}.pl."  ;;  # SolCMC: NAME.chc.pl.<tags>.zmiout
+    *)     ZPAT="$DIR/${BASE}.t_constr.pl." ;;
+esac
 
-DOT="$DIR/dot_dias/${BASE}.t_clean_object_xref_diagram.dot"
+DOT="$DIR/dot_dias/${STEM}_clean_object_xref_diagram.dot"
 
 # CHCViz's own venv, used as a fallback when the `chcviz` command isn't on PATH
 CHCVIZ_FALLBACK_PY="/home/marco/remote_verimap/CHCViz/myenv/bin/python3"
@@ -47,9 +53,9 @@ CHCVIZ_FALLBACK_SCRIPT="/home/marco/remote_verimap/CHCViz/chcviz.py"
 if [ ! -f "$DOT" ]; then
     echo "=== dot file not found, generating it with chcviz first ==="
     if command -v chcviz >/dev/null 2>&1; then
-        ( cd "$DIR" && chcviz "$BASE.t.pl" )
+        ( cd "$DIR" && chcviz "$(basename "$TPL")" )
     elif [ -x "$CHCVIZ_FALLBACK_PY" ] && [ -f "$CHCVIZ_FALLBACK_SCRIPT" ]; then
-        ( cd "$DIR" && "$CHCVIZ_FALLBACK_PY" "$CHCVIZ_FALLBACK_SCRIPT" "$BASE.t.pl" )
+        ( cd "$DIR" && "$CHCVIZ_FALLBACK_PY" "$CHCVIZ_FALLBACK_SCRIPT" "$(basename "$TPL")" )
     else
         echo "ERROR: chcviz not found (neither on PATH nor at $CHCVIZ_FALLBACK_PY)"; exit 1
     fi
@@ -59,7 +65,7 @@ fi
 if [ $# -ge 2 ]; then
     ZMIOUT1="$(readlink -f "$2")"
 else
-    ZMIOUT1="$(ls "$DIR/${BASE}.t_constr.pl."*.zmiout 2>/dev/null | head -1 || true)"
+    ZMIOUT1="$(ls "$ZPAT"*.zmiout 2>/dev/null | head -1 || true)"
     [ -n "$ZMIOUT1" ] || { echo "ERROR: no .zmiout found next to $TPL"; exit 1; }
 fi
 
